@@ -1,0 +1,132 @@
+[
+  {
+    "rank": 1,
+    "trial": 25,
+    "mse": 0.17078207433223724,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 32,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 700,
+      "lr": 0.0032993537566513233
+    }
+  },
+  {
+    "rank": 2,
+    "trial": 27,
+    "mse": 0.17234881222248077,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 40,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 800,
+      "lr": 0.002114139432736122
+    }
+  },
+  {
+    "rank": 3,
+    "trial": 16,
+    "mse": 0.17819136381149292,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 76,
+      "activation": "softplus",
+      "optimizer": "adam",
+      "epochs": 800,
+      "lr": 0.0049161631377139005
+    }
+  },
+  {
+    "rank": 4,
+    "trial": 6,
+    "mse": 0.18796005845069885,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 120,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 800,
+      "lr": 0.0008488762161408717
+    }
+  },
+  {
+    "rank": 5,
+    "trial": 26,
+    "mse": 0.19137829542160034,
+    "params": {
+      "n_layers": 5,
+      "n_neurons": 32,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 700,
+      "lr": 0.0030395693464411503
+    }
+  },
+  {
+    "rank": 6,
+    "trial": 9,
+    "mse": 0.1923283338546753,
+    "params": {
+      "n_layers": 3,
+      "n_neurons": 60,
+      "activation": "softplus",
+      "optimizer": "adam",
+      "epochs": 500,
+      "lr": 0.0047499747713783975
+    }
+  },
+  {
+    "rank": 7,
+    "trial": 28,
+    "mse": 0.19266588985919952,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 40,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "lr": 0.002141487228678853
+    }
+  },
+  {
+    "rank": 8,
+    "trial": 5,
+    "mse": 0.19314247369766235,
+    "params": {
+      "n_layers": 6,
+      "n_neurons": 60,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 500,
+      "lr": 0.00069389014127394
+    }
+  },
+  {
+    "rank": 9,
+    "trial": 21,
+    "mse": 0.19590836763381958,
+    "params": {
+      "n_layers": 3,
+      "n_neurons": 72,
+      "activation": "softplus",
+      "optimizer": "adam",
+      "epochs": 700,
+      "lr": 0.004490937905985101
+    }
+  },
+  {
+    "rank": 10,
+    "trial": 19,
+    "mse": 0.1963983029127121,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 116,
+      "activation": "tanh",
+      "optimizer": "adam",
+      "epochs": 900,
+      "lr": 0.0026191785378944896
+    }
+  }
+]

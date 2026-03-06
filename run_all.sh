@@ -29,7 +29,7 @@ for i in "${!PROBLEMS[@]}"; do
 
     echo "  [GPU ${gpu_id}] ${problem} -> ${log_dir}/train.log"
 
-    CUDA_VISIBLE_DEVICES="${gpu_id}" python automl_pinn.py \
+    CUDA_VISIBLE_DEVICES="${gpu_id}" python3 automl_pinn.py \
         --problem "${problem}" \
         --n_trials "${N_TRIALS}" \
         > "${log_dir}/train.log" 2>&1 &
