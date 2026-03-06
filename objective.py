@@ -1,0 +1,109 @@
+"""
+Optuna objective function and validation metrics.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Dict, List, Optional, Tuple, Type
+
+import optuna
+import torch
+import torch.nn as nn
+from optuna.trial import Trial
+from pina import LabelTensor, Trainer
+from pina.solver import PINN
+from pina.optim import TorchOptimizer, TorchScheduler
+
+from model import SearchSpace, build_model
+
+logger = logging.getLogger("automl_pinn")
+
+
+def make_objective(
+    problem_cls:    Type,
+    search_space:   SearchSpace,
+    problem_name:   str = "unknown",
+    n_colloc:       int = 2000,
+    n_val:          int = 500,
+    problem_kwargs: Optional[Dict] = None,
+):
+    """Factory for the Optuna objective function."""
+    if problem_kwargs is None:
+        problem_kwargs = {}
+
+    input_labels  = getattr(problem_cls, "input_labels",  ["x", "t"])
+    domain_ranges = getattr(problem_cls, "domain_ranges", [(-1.0, 1.0), (0.0, 1.0)])
+    input_dim     = len(input_labels)
+    output_dim    = len(getattr(problem_cls, "output_variables", ["u"]))
+
+    def objective(trial: Trial) -> float:
+        # 1. Build model
+        model, params = build_model(trial, search_space, input_dim, output_dim)
+        logger.info(
+            "Trial %03d | layers=%d neurons=%d act=%-8s opt=%-5s epochs=%d params=%d",
+            trial.number,
+            params["n_layers"], params["n_neurons"],
+            params["activation"], params["optimizer"],
+            params["epochs"], params["total_params"],
+        )
+
+        # 2. Instantiate problem
+        problem = problem_cls(**problem_kwargs)
+        problem.discretise_domain(n=n_colloc, mode="random", domains="all")
+
+        # 3. Optimizer (Adam) + cosine annealing scheduler
+        lr            = trial.suggest_float("lr", 1e-4, 5e-3, log=True)
+        optimizer_obj = TorchOptimizer(torch.optim.Adam, lr=lr)
+        scheduler     = TorchScheduler(
+            torch.optim.lr_scheduler.CosineAnnealingLR,
+            T_max=params["epochs"],
+        )
+
+        # 4. Train PINN
+        pinn = PINN(
+            problem=problem,
+            model=model,
+            optimizer=optimizer_obj,
+            scheduler=scheduler,
+        )
+
+        try:
+            trainer = Trainer(
+                solver=pinn,
+                max_epochs=params["epochs"],
+                enable_progress_bar=False,
+                enable_model_summary=False,
+                gradient_clip_val=1.0,
+                default_root_dir=f"logs/{problem_name}",
+            )
+            trainer.train()
+        except Exception as exc:
+            logger.warning("Trial %03d FAILED: %s", trial.number, exc)
+            raise optuna.exceptions.TrialPruned()
+
+        # 5. Validation
+        mse = compute_validation_mse(model, n_val, input_labels, domain_ranges)
+        logger.info("Trial %03d | MSE = %.6e", trial.number, mse)
+        return mse
+
+    return objective
+
+
+def compute_validation_mse(
+    model: nn.Module,
+    n_val: int,
+    input_labels: List[str],
+    domain_ranges: List[Tuple[float, float]],
+) -> float:
+    """Compute MSE of network output on random validation points."""
+    model.eval()
+    with torch.no_grad():
+        cols = []
+        for lo, hi in domain_ranges:
+            cols.append(torch.empty(n_val, 1).uniform_(lo, hi))
+        inp = LabelTensor(torch.cat(cols, dim=1), input_labels)
+        out = model(inp)
+        mse = float(torch.mean(out ** 2).item())
+    model.train()
+    return mse
