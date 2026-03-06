@@ -1,0 +1,5 @@
+venv
+lightning_logs
+=
+automl_pinn.db
+best_params.json
