@@ -1,18 +1,25 @@
 """
 smoke_test.py  —  быстрая проверка перед запуском на кластере
 ==============================================================
-Прогоняет каждую задачу с минимальными параметрами (2 триала, 100 эпох,
-маленькая сеть) чтобы убедиться что код не падает.
-
-Время: ~1–3 мин на CPU, ~30 сек на GPU.
+Запускается на CPU — цель только убедиться что код не падает с ошибкой,
+а не проверить качество решения.
 
 Usage:
-    python smoke_test.py              # все задачи
-    python smoke_test.py --problems burgers wave poisson
-    python smoke_test.py --fast       # только по одному представителю каждого типа
+    python smoke_test.py                               # все задачи
+    python smoke_test.py --problems burgers wave       # конкретные задачи
+    python smoke_test.py --fast                        # по одному из каждого типа
 """
 
 from __future__ import annotations
+
+import os
+# Принудительно CPU + отключаем distributed.
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
+for _var in ("WORLD_SIZE", "RANK", "LOCAL_RANK", "NODE_RANK",
+             "SLURM_NTASKS", "SLURM_PROCID", "SLURM_LOCALID",
+             "SLURM_NODEID", "TORCHELASTIC_RESTART_COUNT",
+             "GROUP_RANK", "ROLE_RANK", "ROLE_WORLD_SIZE"):
+    os.environ.pop(_var, None)
 
 import argparse
 import logging
@@ -27,43 +34,30 @@ from problems import PROBLEM_REGISTRY
 from study import StudyConfig, run_study
 
 optuna.logging.set_verbosity(optuna.logging.ERROR)
-logging.basicConfig(
-    level=logging.WARNING,
-    format="%(asctime)s | %(levelname)-8s | %(message)s",
-    datefmt="%H:%M:%S",
-)
+logging.basicConfig(level=logging.WARNING,
+                    format="%(asctime)s | %(levelname)-8s | %(message)s")
 
-# Одна маленькая архитектура — фиксируем, чтобы не тратить время на поиск
 SMOKE_SPACE = SearchSpace(
     n_layers_min=2,   n_layers_max=2,
     n_neurons_min=16, n_neurons_max=16,
     activations=["tanh"],
     optimizers=["adam"],
-    epochs_min=100,   epochs_max=100,
+    epochs_min=50,    epochs_max=50,
+    collocation_modes=["random", "lh"],
+    search_fourier=False,
+    search_causal=False,
 )
 
-SMOKE_CFG = StudyConfig(
-    n_trials=2,
-    n_jobs=1,
-    storage=None,      # in-memory, не пишет на диск
-    sampler="tpe",
-    pruner="median",
-)
-
-# Один представитель каждого типа для --fast режима
 FAST_PROBLEMS = ["poisson", "heat", "wave"]
 
 
 def run_smoke(problem_name: str) -> tuple[bool, float, str]:
-    """
-    Returns (ok: bool, elapsed_sec: float, error_msg: str)
-    """
     entry = PROBLEM_REGISTRY[problem_name]
     cfg = StudyConfig(
         study_name=f"smoke_{problem_name}",
         n_trials=2,
         n_jobs=1,
-        storage=None,
+        storage=None,   # in-memory, не трогает файлы на диске
         sampler="tpe",
         pruner="median",
     )
@@ -83,49 +77,40 @@ def run_smoke(problem_name: str) -> tuple[bool, float, str]:
 
 def main() -> None:
     available = list(PROBLEM_REGISTRY.keys())
-    parser = argparse.ArgumentParser(description="Smoke test before cluster run")
-    parser.add_argument("--problems", nargs="+", choices=available,
-                        default=None, help="Subset of problems to test")
+    parser = argparse.ArgumentParser(description="Smoke test (CPU only)")
+    parser.add_argument("--problems", nargs="+", choices=available, default=None)
     parser.add_argument("--fast", action="store_true",
-                        help="Test only one problem per PDE type")
+                        help="One problem per PDE type")
     args = parser.parse_args()
 
-    if args.fast:
-        problems = FAST_PROBLEMS
-    elif args.problems:
-        problems = args.problems
-    else:
-        problems = available
+    problems = (FAST_PROBLEMS if args.fast
+                else args.problems if args.problems
+                else available)
 
-    print(f"\nSmoke test: {len(problems)} problem(s) × 2 trials × 100 epochs")
+    print(f"\nSmoke test [{len(problems)} problem(s), CPU, 2 trials × 50 epochs]")
     print("-" * 55)
 
     results = {}
-    for problem in problems:
-        pde_type = PROBLEM_REGISTRY[problem]["type"]
-        print(f"  {problem:<12} ({pde_type:<12}) ... ", end="", flush=True)
-        ok, elapsed, err = run_smoke(problem)
-        status = "OK" if ok else "FAILED"
-        print(f"{status}  ({elapsed:.1f}s)")
+    for name in problems:
+        pde_type = PROBLEM_REGISTRY[name]["type"]
+        print(f"  {name:<12} ({pde_type:<12}) ... ", end="", flush=True)
+        ok, elapsed, err = run_smoke(name)
+        print(f"{'OK' if ok else 'FAILED'}  ({elapsed:.1f}s)")
         if not ok:
-            # показываем только последнюю строку трейсбека — достаточно для диагностики
-            last_line = [l for l in err.strip().splitlines() if l.strip()][-1]
-            print(f"    └─ {last_line}")
-        results[problem] = ok
+            last = [l for l in err.strip().splitlines() if l.strip()][-1]
+            print(f"    └─ {last}")
+        results[name] = ok
 
     print("-" * 55)
-    n_ok     = sum(results.values())
-    n_failed = len(results) - n_ok
+    n_ok = sum(results.values())
+    n_fail = len(results) - n_ok
 
-    if n_failed == 0:
-        print(f"  All {n_ok} problems passed. Safe to submit to cluster.")
+    if n_fail == 0:
+        print(f"  All {n_ok} passed. Safe to submit to cluster.\n")
         sys.exit(0)
     else:
-        print(f"  {n_ok} passed, {n_failed} FAILED:")
-        for p, ok in results.items():
-            if not ok:
-                print(f"    - {p}")
-        print("\n  Fix the errors above before running on the cluster.")
+        print(f"  {n_ok} passed, {n_fail} FAILED: "
+              f"{[p for p,ok in results.items() if not ok]}\n")
         sys.exit(1)
 
 

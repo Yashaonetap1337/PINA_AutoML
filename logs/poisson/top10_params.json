@@ -1,28 +1,142 @@
 [
   {
     "rank": 1,
-    "trial": 0,
-    "mse": 0.6974269151687622,
+    "trial": 10,
+    "value": 0.006146340165287256,
     "params": {
       "n_layers": 2,
-      "n_neurons": 16,
-      "activation": "tanh",
+      "n_neurons": 100,
+      "activation": "sin",
       "optimizer": "adam",
-      "epochs": 100,
-      "lr": 0.00043284502212938834
+      "epochs": 1000,
+      "colloc_mode": "random",
+      "lr": 0.004694699162833103
     }
   },
   {
     "rank": 2,
-    "trial": 1,
-    "mse": 1.1826153993606567,
+    "trial": 15,
+    "value": 0.009178976528346539,
     "params": {
       "n_layers": 2,
-      "n_neurons": 16,
-      "activation": "tanh",
+      "n_neurons": 88,
+      "activation": "sin",
       "optimizer": "adam",
-      "epochs": 100,
-      "lr": 0.004123206532618728
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.001326704048666782
+    }
+  },
+  {
+    "rank": 3,
+    "trial": 53,
+    "value": 0.01021809782832861,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 120,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.004058910156090983
+    }
+  },
+  {
+    "rank": 4,
+    "trial": 25,
+    "value": 0.0117800273001194,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 100,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.001582195070796063
+    }
+  },
+  {
+    "rank": 5,
+    "trial": 56,
+    "value": 0.01202918216586113,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 124,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 1000,
+      "colloc_mode": "random",
+      "lr": 0.0037987594856956405
+    }
+  },
+  {
+    "rank": 6,
+    "trial": 1,
+    "value": 0.012965278699994087,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 120,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.0044447541666908135
+    }
+  },
+  {
+    "rank": 7,
+    "trial": 52,
+    "value": 0.013654980808496475,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 124,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.003989641347008585
+    }
+  },
+  {
+    "rank": 8,
+    "trial": 43,
+    "value": 0.013757647946476936,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 128,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.004269558227433885
+    }
+  },
+  {
+    "rank": 9,
+    "trial": 32,
+    "value": 0.013865369372069836,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 128,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 900,
+      "colloc_mode": "random",
+      "lr": 0.0030141916255959507
+    }
+  },
+  {
+    "rank": 10,
+    "trial": 12,
+    "value": 0.01565445028245449,
+    "params": {
+      "n_layers": 2,
+      "n_neurons": 96,
+      "activation": "sin",
+      "optimizer": "adam",
+      "epochs": 1000,
+      "colloc_mode": "random",
+      "lr": 0.0018901295711329427
     }
   }
 ]

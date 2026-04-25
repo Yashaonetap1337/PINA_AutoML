@@ -21,12 +21,12 @@ logger = logging.getLogger("automl_pinn")
 @dataclass
 class StudyConfig:
     """Optuna Study configuration."""
-    study_name: str          = "automl_pinn"
-    n_trials:   int          = 30
-    n_jobs:     int          = 1
+    study_name: str           = "automl_pinn"
+    n_trials:   int           = 30
+    n_jobs:     int           = 1
     storage:    Optional[str] = None
-    sampler:    str          = "tpe"
-    pruner:     str          = "median"
+    sampler:    str           = "tpe"
+    pruner:     str           = "median"
 
 
 def build_sampler(name: str):
@@ -43,6 +43,40 @@ def build_pruner(name: str):
     elif name == "hyperband":
         return optuna.pruners.HyperbandPruner()
     return optuna.pruners.NopPruner()
+
+
+def _create_study(study_cfg: StudyConfig) -> optuna.Study:
+    """
+    Создаёт или загружает Optuna Study.
+
+    Если существующая база несовместима с текущим пространством поиска
+    (например, после обновления кода добавились новые параметры),
+    удаляем старый .db файл и создаём study заново.
+    Это лучше чем падать с ValueError на каждом триале.
+    """
+    kwargs = dict(
+        study_name=study_cfg.study_name,
+        direction="minimize",
+        sampler=build_sampler(study_cfg.sampler),
+        pruner=build_pruner(study_cfg.pruner),
+        storage=study_cfg.storage,
+        load_if_exists=True,
+    )
+    try:
+        return optuna.create_study(**kwargs)
+    except Exception as e:
+        # Если storage — SQLite файл, пробуем пересоздать
+        if study_cfg.storage and study_cfg.storage.startswith("sqlite:///"):
+            db_path = study_cfg.storage.replace("sqlite:///", "")
+            if os.path.exists(db_path):
+                logger.warning(
+                    "Study '%s' несовместима с текущим кодом (%s). "
+                    "Удаляю %s и создаю заново.",
+                    study_cfg.study_name, e, db_path,
+                )
+                os.remove(db_path)
+                return optuna.create_study(**kwargs)
+        raise
 
 
 def run_study(
@@ -67,14 +101,7 @@ def run_study(
         problem_kwargs=problem_kwargs,
     )
 
-    study = optuna.create_study(
-        study_name=study_cfg.study_name,
-        direction="minimize",
-        sampler=build_sampler(study_cfg.sampler),
-        pruner=build_pruner(study_cfg.pruner),
-        storage=study_cfg.storage,
-        load_if_exists=True,
-    )
+    study = _create_study(study_cfg)
 
     study.optimize(
         objective,
@@ -103,7 +130,7 @@ def _print_results(study: optuna.Study) -> None:
     print(f"  RESULTS: {study.study_name}")
     print("=" * 60)
     print(f"  Best trial  : #{best.number}")
-    print(f"  Best MSE    : {best.value:.6e}")
+    print(f"  Best value  : {best.value:.6e}")
     print("  Parameters  :")
     for k, v in best.params.items():
         print(f"    {k:<15} = {v}")
@@ -115,22 +142,20 @@ def _save_results(study: optuna.Study, problem_name: str) -> None:
     out_dir = os.path.join("logs", problem_name)
     os.makedirs(out_dir, exist_ok=True)
 
-    # best_params.json
     best = study.best_trial
     best_path = os.path.join(out_dir, "best_params.json")
     with open(best_path, "w") as f:
         json.dump(
-            {"trial": best.number, "mse": best.value, "params": best.params},
+            {"trial": best.number, "value": best.value, "params": best.params},
             f, indent=2,
         )
     logger.info("Best parameters saved to %s", best_path)
 
-    # top10_params.json
     completed = [t for t in study.trials
                  if t.state == optuna.trial.TrialState.COMPLETE]
     top10 = sorted(completed, key=lambda t: t.value)[:10]
     top10_data = [
-        {"rank": i + 1, "trial": t.number, "mse": t.value, "params": t.params}
+        {"rank": i + 1, "trial": t.number, "value": t.value, "params": t.params}
         for i, t in enumerate(top10)
     ]
     top10_path = os.path.join(out_dir, "top10_params.json")

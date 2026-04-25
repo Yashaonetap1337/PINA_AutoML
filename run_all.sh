@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-N_TRIALS="${N_TRIALS:-30}"
+N_TRIALS="${N_TRIALS:-20}"
 
 PROBLEMS=(poisson laplace burgers heat allen_cahn wave advection)
 
@@ -23,7 +23,7 @@ echo "Starting ${#PROBLEMS[@]} problems with ${N_TRIALS} trials each..."
 PIDS=()
 for i in "${!PROBLEMS[@]}"; do
     problem="${PROBLEMS[$i]}"
-    gpu_id=$((i % 10))
+    gpu_id=$((i % 6))
     log_dir="logs/${problem}"
     mkdir -p "${log_dir}"
 

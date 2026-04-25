@@ -58,7 +58,7 @@ HP_NAMES = ["n_layers", "n_neurons", "activation", "optimizer", "epochs", "lr"]
 # ──────────────────────────────────────────────────────────────────────────────
 
 def load_study(problem_name: str, storage: str) -> Optional[optuna.Study]:
-    study_name = f"automl_pinn_{problem_name}"
+    study_name = f"automl_pinn_v2_{problem_name}"
     try:
         study = optuna.load_study(study_name=study_name, storage=storage)
         return study
@@ -267,7 +267,7 @@ def plot_importance_by_type(log_root: str, out_dir: str) -> None:
             continue
         try:
             study = optuna.load_study(
-                study_name=f"automl_pinn_{problem_name}",
+                study_name=f"automl_pinn_v2_{problem_name}",
                 storage=f"sqlite:///{db_path}",
             )
             imp = get_param_importances(study, evaluator=evaluator)
