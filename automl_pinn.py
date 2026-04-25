@@ -55,6 +55,7 @@ PROBLEM_SEARCH_SPACES = {
         optimizers=["adam"],
         epochs_min=700, epochs_max=1000,
         collocation_modes=["random", "lh"],
+        search_lbfgs=True,
     ),
     "laplace": SearchSpace(
         n_layers_min=3, n_layers_max=5,
@@ -63,6 +64,7 @@ PROBLEM_SEARCH_SPACES = {
         optimizers=["adam", "adamw"],
         epochs_min=600, epochs_max=1000,
         collocation_modes=["random", "lh"],
+        search_lbfgs=True,
     ),
 
     # Parabolic — heat and burgers converge well with right activation.
@@ -74,6 +76,7 @@ PROBLEM_SEARCH_SPACES = {
         optimizers=["adam", "adamw"],
         epochs_min=700, epochs_max=1000,
         collocation_modes=["random", "lh"],
+        search_lbfgs=True,
     ),
     "heat": SearchSpace(
         n_layers_min=4, n_layers_max=6,
@@ -82,6 +85,7 @@ PROBLEM_SEARCH_SPACES = {
         optimizers=["adam", "adamw"],
         epochs_min=700, epochs_max=1000,
         collocation_modes=["random", "lh"],
+        search_lbfgs=True,
     ),
     "allen_cahn": SearchSpace(
         n_layers_min=3, n_layers_max=6,
@@ -91,7 +95,8 @@ PROBLEM_SEARCH_SPACES = {
         epochs_min=800, epochs_max=1000,
         collocation_modes=["random", "lh"],
         search_fourier=False,
-        search_causal=True,                    # causality helps stiff evolution
+        search_causal=True,
+        search_lbfgs=True,
     ),
 
     # Hyperbolic — wave converges with sin; advection fails completely.
@@ -104,7 +109,8 @@ PROBLEM_SEARCH_SPACES = {
         epochs_min=800, epochs_max=1000,
         collocation_modes=["random", "lh"],
         search_fourier=True,                   # Fourier features for oscillatory solution
-        search_causal=True,                    # causal weighting for wave propagation
+        search_causal=True,
+        search_lbfgs=True,
     ),
     "advection": SearchSpace(
         n_layers_min=2, n_layers_max=5,
@@ -114,7 +120,8 @@ PROBLEM_SEARCH_SPACES = {
         epochs_min=800, epochs_max=1000,
         collocation_modes=["random", "lh"],
         search_fourier=True,                   # CRITICAL: Fourier for transport
-        search_causal=True,                    # CRITICAL: causality for transport
+        search_causal=True,
+        search_lbfgs=True,
     ),
 }
 

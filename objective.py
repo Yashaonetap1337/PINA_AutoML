@@ -74,26 +74,54 @@ def make_objective(
             T_max=params["epochs"],
         )
 
-        pinn = PINN(
-            problem=problem,
-            model=model,
-            optimizer=optimizer_obj,
-            scheduler=scheduler,
-        )
-
-        try:
-            trainer = Trainer(
-                solver=pinn,
-                max_epochs=params["epochs"],
-                enable_progress_bar=False,
-                enable_model_summary=False,
-                gradient_clip_val=1.0,
-                default_root_dir=f"logs/{problem_name}",
+        if params["use_lbfgs"]:
+            # Фаза 1: Adam
+            adam_epochs  = max(1, int(params["epochs"] * params["changing_point"]))
+            lbfgs_epochs = max(1, params["epochs"] - adam_epochs)
+            pinn = PINN(problem=problem, model=model,
+                        optimizer=optimizer_obj, scheduler=scheduler)
+            try:
+                Trainer(solver=pinn, max_epochs=adam_epochs,
+                        enable_progress_bar=False, enable_model_summary=False,
+                        enable_checkpointing=False, gradient_clip_val=1.0,
+                        default_root_dir=f"logs/{problem_name}",
+                        logger=False).train()
+            except Exception as exc:
+                logger.warning("Trial %03d Adam phase FAILED: %s", trial.number, exc)
+                raise optuna.exceptions.TrialPruned()
+            # Фаза 2: L-BFGS на той же модели
+            logger.info(
+                "Trial %03d | L-BFGS phase: adam_epochs=%d lbfgs_epochs=%d "
+                "lbfgs_lr=%.3f changing_point=%.2f",
+                trial.number, adam_epochs, lbfgs_epochs,
+                params["lbfgs_lr"], params["changing_point"],
             )
-            trainer.train()
-        except Exception as exc:
-            logger.warning("Trial %03d FAILED: %s", trial.number, exc)
-            raise optuna.exceptions.TrialPruned()
+            lbfgs_opt = TorchOptimizer(torch.optim.LBFGS,
+                                       lr=params["lbfgs_lr"],
+                                       max_iter=20,
+                                       history_size=50)
+            pinn2 = PINN(problem=problem, model=model, optimizer=lbfgs_opt)
+            try:
+                Trainer(solver=pinn2, max_epochs=lbfgs_epochs,
+                        enable_progress_bar=False, enable_model_summary=False,
+                        enable_checkpointing=False,
+                        default_root_dir=f"logs/{problem_name}",
+                        logger=False).train()
+            except Exception as exc:
+                logger.warning("Trial %03d L-BFGS phase FAILED: %s", trial.number, exc)
+                raise optuna.exceptions.TrialPruned()
+        else:
+            pinn = PINN(problem=problem, model=model,
+                        optimizer=optimizer_obj, scheduler=scheduler)
+            try:
+                Trainer(solver=pinn, max_epochs=params["epochs"],
+                        enable_progress_bar=False, enable_model_summary=False,
+                        enable_checkpointing=False, gradient_clip_val=1.0,
+                        default_root_dir=f"logs/{problem_name}",
+                        logger=False).train()
+            except Exception as exc:
+                logger.warning("Trial %03d FAILED: %s", trial.number, exc)
+                raise optuna.exceptions.TrialPruned()
 
         if exact_fn is not None:
             metric = compute_relative_l2(

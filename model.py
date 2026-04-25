@@ -98,6 +98,7 @@ class SearchSpace:
     # If > 0, PDE residual at time t is multiplied by exp(-causal_eps * t).
     # This forces the network to first satisfy early times before later ones.
     search_causal: bool = False
+    search_lbfgs:  bool = False
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -131,11 +132,20 @@ def build_model(
     else:
         use_fourier = False
 
-    # Causal weight — не вызываем suggest если не нужен,
-    # чтобы не создавать разные пространства внутри одного study.
+    # Causal weight
     causal_eps = 0.0
     if search_space.search_causal and is_time_dependent:
         causal_eps = trial.suggest_float("causal_eps", 1e-3, 5.0, log=True)
+
+    # L-BFGS двухфазное обучение: Adam (changing_point доля эпох) → L-BFGS
+    use_lbfgs = False
+    changing_point = 0.7
+    lbfgs_lr = 0.1
+    if search_space.search_lbfgs:
+        use_lbfgs = trial.suggest_categorical("use_lbfgs", ["yes", "no"]) == "yes"
+        if use_lbfgs:
+            changing_point = trial.suggest_float("changing_point", 0.5, 0.9)
+            lbfgs_lr = trial.suggest_float("lbfgs_lr", 0.01, 1.0, log=True)
 
     act_cls = ACTIVATION_MAP[activation]
     layers  = [n_neurons] * n_layers
@@ -165,6 +175,9 @@ def build_model(
         "colloc_mode":     colloc_mode,
         "use_fourier":     use_fourier,
         "causal_eps":      causal_eps,
+        "use_lbfgs":       use_lbfgs,
+        "changing_point":  changing_point,
+        "lbfgs_lr":        lbfgs_lr,
         "total_params":    sum(p.numel() for p in model.parameters()),
     }
     return model, params

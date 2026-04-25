@@ -1,281 +1,311 @@
-15:00:44 | INFO     | automl_pinn | Using PROBLEM-SPECIFIC search space for 'burgers'
-15:00:44 | INFO     | automl_pinn | Problem: burgers (parabolic)
-15:00:45 | INFO     | automl_pinn | Trial 040 | layers=4 neurons=84 act=softplus opt=adam  epochs=700 colloc=random fourier=False causal=0.00 params=21757
+17:32:15 | INFO     | automl_pinn | Using PROBLEM-SPECIFIC search space for 'burgers'
+17:32:15 | INFO     | automl_pinn | Problem: burgers (parabolic)
+17:32:16 | INFO     | automl_pinn | Trial 000 | layers=4 neurons=128 act=softplus opt=adam  epochs=700 colloc=random fourier=False causal=0.00 params=50049
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/connectors/logger_connector/logger_connector.py: UserWarning: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `lightning.pytorch` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=548` reached.
+17:32:48 | INFO     | automl_pinn | Trial 000 | L-BFGS phase: adam_epochs=548 lbfgs_epochs=152 lbfgs_lr=0.011 changing_point=0.78
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=152` reached.
+17:36:07 | INFO     | automl_pinn | Trial 000 | residual-MSE = 3.864518e-01
+17:36:07 | INFO     | automl_pinn | Trial 000 completed | value=3.864518e-01 | best=3.864518e-01
+17:36:07 | INFO     | automl_pinn | Trial 001 | layers=6 neurons=76 act=softplus opt=adamw epochs=800 colloc=random fourier=False causal=0.00 params=29565
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=800` reached.
+17:37:02 | INFO     | automl_pinn | Trial 001 | residual-MSE = 6.839200e-03
+17:37:02 | INFO     | automl_pinn | Trial 001 completed | value=6.839200e-03 | best=6.839200e-03
+17:37:02 | INFO     | automl_pinn | Trial 002 | layers=4 neurons=88 act=softplus opt=adamw epochs=700 colloc=lh     fourier=False causal=0.00 params=23849
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
 `Trainer.fit` stopped: `max_epochs=700` reached.
-15:01:25 | INFO     | automl_pinn | Trial 040 | residual-MSE = 5.795792e-03
-15:01:25 | INFO     | automl_pinn | Trial 040 completed | value=5.795792e-03 | best=4.894943e-03
-15:01:25 | INFO     | automl_pinn | Trial 041 | layers=5 neurons=108 act=softplus opt=adamw epochs=800 colloc=random fourier=False causal=0.00 params=47521
+17:37:42 | INFO     | automl_pinn | Trial 002 | residual-MSE = 5.791880e-03
+17:37:42 | INFO     | automl_pinn | Trial 002 completed | value=5.791880e-03 | best=5.791880e-03
+17:37:43 | INFO     | automl_pinn | Trial 003 | layers=3 neurons=128 act=softplus opt=adam  epochs=800 colloc=lh     fourier=False causal=0.00 params=33537
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=800` reached.
-15:02:12 | INFO     | automl_pinn | Trial 041 | residual-MSE = 6.070791e-03
-15:02:12 | INFO     | automl_pinn | Trial 041 completed | value=6.070791e-03 | best=4.894943e-03
-15:02:12 | INFO     | automl_pinn | Trial 042 | layers=5 neurons=116 act=softplus opt=adamw epochs=800 colloc=random fourier=False causal=0.00 params=54753
+`Trainer.fit` stopped: `max_epochs=558` reached.
+17:38:10 | INFO     | automl_pinn | Trial 003 | L-BFGS phase: adam_epochs=558 lbfgs_epochs=242 lbfgs_lr=0.012 changing_point=0.70
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=800` reached.
-15:03:01 | INFO     | automl_pinn | Trial 042 | residual-MSE = 4.732529e-03
-15:03:01 | INFO     | automl_pinn | Trial 042 completed | value=4.732529e-03 | best=4.732529e-03
-15:03:01 | INFO     | automl_pinn | Trial 043 | layers=5 neurons=116 act=softplus opt=adam  epochs=800 colloc=random fourier=False causal=0.00 params=54753
+`Trainer.fit` stopped: `max_epochs=242` reached.
+17:42:46 | INFO     | automl_pinn | Trial 003 | residual-MSE = 2.654187e-01
+17:42:46 | INFO     | automl_pinn | Trial 003 completed | value=2.654187e-01 | best=5.791880e-03
+17:42:46 | INFO     | automl_pinn | Trial 004 | layers=4 neurons=108 act=softplus opt=adamw epochs=900 colloc=lh     fourier=False causal=0.00 params=35749
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
-/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
-LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=800` reached.
-15:03:52 | INFO     | automl_pinn | Trial 043 | residual-MSE = 5.833423e-03
-15:03:52 | INFO     | automl_pinn | Trial 043 completed | value=5.833423e-03 | best=4.732529e-03
-15:03:52 | INFO     | automl_pinn | Trial 044 | layers=5 neurons=116 act=softplus opt=adamw epochs=800 colloc=random fourier=False causal=0.00 params=54753
-GPU available: True (cuda), used: True
-TPU available: False, using: 0 TPU cores
-💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
-/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
-/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
-LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=800` reached.
-15:04:41 | INFO     | automl_pinn | Trial 044 | residual-MSE = 6.947006e-03
-15:04:41 | INFO     | automl_pinn | Trial 044 completed | value=6.947006e-03 | best=4.732529e-03
-15:04:41 | INFO     | automl_pinn | Trial 045 | layers=4 neurons=124 act=softplus opt=adamw epochs=900 colloc=random fourier=False causal=0.00 params=46997
-GPU available: True (cuda), used: True
-TPU available: False, using: 0 TPU cores
-💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
-/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
 `Trainer.fit` stopped: `max_epochs=900` reached.
-15:05:31 | INFO     | automl_pinn | Trial 045 | residual-MSE = 2.359731e-01
-15:05:31 | INFO     | automl_pinn | Trial 045 completed | value=2.359731e-01 | best=4.732529e-03
-15:05:31 | INFO     | automl_pinn | Trial 046 | layers=5 neurons=96 act=softplus opt=adam  epochs=800 colloc=lh     fourier=False causal=0.00 params=37633
+17:43:38 | INFO     | automl_pinn | Trial 004 | residual-MSE = 2.273785e-01
+17:43:38 | INFO     | automl_pinn | Trial 004 completed | value=2.273785e-01 | best=5.791880e-03
+17:43:38 | INFO     | automl_pinn | Trial 005 | layers=5 neurons=124 act=softplus opt=adamw epochs=700 colloc=lh     fourier=False causal=0.00 params=62497
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
-/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
-LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=800` reached.
-15:06:19 | INFO     | automl_pinn | Trial 046 | residual-MSE = 6.471519e-03
-15:06:19 | INFO     | automl_pinn | Trial 046 completed | value=6.471519e-03 | best=4.732529e-03
-15:06:19 | INFO     | automl_pinn | Trial 047 | layers=3 neurons=100 act=softplus opt=adamw epochs=900 colloc=random fourier=False causal=0.00 params=20601
-GPU available: True (cuda), used: True
-TPU available: False, using: 0 TPU cores
-💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
-/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
-/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
-LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:07:01 | INFO     | automl_pinn | Trial 047 | residual-MSE = 7.547062e-03
-15:07:01 | INFO     | automl_pinn | Trial 047 completed | value=7.547062e-03 | best=4.732529e-03
-15:07:01 | INFO     | automl_pinn | Trial 048 | layers=6 neurons=112 act=softplus opt=adamw epochs=700 colloc=lh     fourier=False causal=0.00 params=63729
-GPU available: True (cuda), used: True
-TPU available: False, using: 0 TPU cores
-💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
-/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
 `Trainer.fit` stopped: `max_epochs=700` reached.
-15:07:49 | INFO     | automl_pinn | Trial 048 | residual-MSE = 1.731986e-01
-15:07:49 | INFO     | automl_pinn | Trial 048 completed | value=1.731986e-01 | best=4.732529e-03
-15:07:49 | INFO     | automl_pinn | Trial 049 | layers=4 neurons=108 act=softplus opt=adam  epochs=900 colloc=random fourier=False causal=0.00 params=35749
+17:44:23 | INFO     | automl_pinn | Trial 005 | residual-MSE = 5.171024e-03
+17:44:23 | INFO     | automl_pinn | Trial 005 completed | value=5.171024e-03 | best=5.171024e-03
+17:44:23 | INFO     | automl_pinn | Trial 006 | layers=4 neurons=100 act=softplus opt=adamw epochs=700 colloc=random fourier=False causal=0.00 params=30701
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:08:38 | INFO     | automl_pinn | Trial 049 | residual-MSE = 4.891359e-03
-15:08:38 | INFO     | automl_pinn | Trial 049 completed | value=4.891359e-03 | best=4.732529e-03
-15:08:38 | INFO     | automl_pinn | Trial 050 | layers=4 neurons=124 act=softplus opt=adamw epochs=900 colloc=lh     fourier=False causal=0.00 params=46997
+`Trainer.fit` stopped: `max_epochs=578` reached.
+17:44:56 | INFO     | automl_pinn | Trial 006 | L-BFGS phase: adam_epochs=578 lbfgs_epochs=122 lbfgs_lr=0.259 changing_point=0.83
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:09:28 | INFO     | automl_pinn | Trial 050 | residual-MSE = 8.436936e-02
-15:09:28 | INFO     | automl_pinn | Trial 050 completed | value=8.436936e-02 | best=4.732529e-03
-15:09:28 | INFO     | automl_pinn | Trial 051 | layers=4 neurons=108 act=softplus opt=adam  epochs=900 colloc=random fourier=False causal=0.00 params=35749
+`Trainer.fit` stopped: `max_epochs=122` reached.
+17:47:31 | INFO     | automl_pinn | Trial 006 | residual-MSE = 3.581563e-01
+17:47:31 | INFO     | automl_pinn | Trial 006 completed | value=3.581563e-01 | best=5.171024e-03
+17:47:31 | INFO     | automl_pinn | Trial 007 | layers=6 neurons=68 act=softplus opt=adam  epochs=1000 colloc=random fourier=False causal=0.00 params=23733
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:10:18 | INFO     | automl_pinn | Trial 051 | residual-MSE = 5.084336e-03
-15:10:18 | INFO     | automl_pinn | Trial 051 completed | value=5.084336e-03 | best=4.732529e-03
-15:10:18 | INFO     | automl_pinn | Trial 052 | layers=4 neurons=108 act=softplus opt=adam  epochs=900 colloc=random fourier=False causal=0.00 params=35749
+`Trainer.fit` stopped: `max_epochs=1000` reached.
+17:48:38 | INFO     | automl_pinn | Trial 007 | residual-MSE = 1.111206e-01
+17:48:38 | INFO     | automl_pinn | Trial 007 completed | value=1.111206e-01 | best=5.171024e-03
+17:48:38 | INFO     | automl_pinn | Trial 008 | layers=5 neurons=104 act=softplus opt=adam  epochs=700 colloc=lh     fourier=False causal=0.00 params=44097
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:11:08 | INFO     | automl_pinn | Trial 052 | residual-MSE = 5.239267e-03
-15:11:08 | INFO     | automl_pinn | Trial 052 completed | value=5.239267e-03 | best=4.732529e-03
-15:11:08 | INFO     | automl_pinn | Trial 053 | layers=4 neurons=116 act=softplus opt=adam  epochs=900 colloc=random fourier=False causal=0.00 params=41181
+`Trainer.fit` stopped: `max_epochs=700` reached.
+17:49:20 | INFO     | automl_pinn | Trial 008 | residual-MSE = 1.173310e-01
+17:49:20 | INFO     | automl_pinn | Trial 008 completed | value=1.173310e-01 | best=5.171024e-03
+17:49:21 | INFO     | automl_pinn | Trial 009 | layers=5 neurons=92 act=softplus opt=adamw epochs=700 colloc=random fourier=False causal=0.00 params=34593
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:11:59 | INFO     | automl_pinn | Trial 053 | residual-MSE = 5.771112e-03
-15:11:59 | INFO     | automl_pinn | Trial 053 completed | value=5.771112e-03 | best=4.732529e-03
-15:11:59 | INFO     | automl_pinn | Trial 054 | layers=4 neurons=104 act=softplus opt=adam  epochs=900 colloc=random fourier=False causal=0.00 params=33177
+`Trainer.fit` stopped: `max_epochs=700` reached.
+17:50:03 | INFO     | automl_pinn | Trial 009 | residual-MSE = 5.617944e-03
+17:50:03 | INFO     | automl_pinn | Trial 009 completed | value=5.617944e-03 | best=5.171024e-03
+17:50:03 | INFO     | automl_pinn | Trial 010 | layers=3 neurons=116 act=softplus opt=adamw epochs=900 colloc=lh     fourier=False causal=0.00 params=27609
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:12:47 | INFO     | automl_pinn | Trial 054 | residual-MSE = 6.653162e-03
-15:12:47 | INFO     | automl_pinn | Trial 054 completed | value=6.653162e-03 | best=4.732529e-03
-15:12:47 | INFO     | automl_pinn | Trial 055 | layers=4 neurons=112 act=softplus opt=adam  epochs=900 colloc=random fourier=False causal=0.00 params=38417
+`Trainer.fit` stopped: `max_epochs=455` reached.
+17:50:25 | INFO     | automl_pinn | Trial 010 | L-BFGS phase: adam_epochs=455 lbfgs_epochs=445 lbfgs_lr=0.825 changing_point=0.51
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:13:37 | INFO     | automl_pinn | Trial 055 | residual-MSE = 6.070447e-03
-15:13:37 | INFO     | automl_pinn | Trial 055 completed | value=6.070447e-03 | best=4.732529e-03
-15:13:37 | INFO     | automl_pinn | Trial 056 | layers=3 neurons=120 act=softplus opt=adamw epochs=900 colloc=random fourier=False causal=0.00 params=29521
+`Trainer.fit` stopped: `max_epochs=445` reached.
+17:58:37 | INFO     | automl_pinn | Trial 010 | residual-MSE = 2.628326e-01
+17:58:37 | INFO     | automl_pinn | Trial 010 completed | value=2.628326e-01 | best=5.171024e-03
+17:58:37 | INFO     | automl_pinn | Trial 011 | layers=5 neurons=92 act=softplus opt=adamw epochs=800 colloc=random fourier=False causal=0.00 params=34593
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
-/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
-LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
-/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-`Trainer.fit` stopped: `max_epochs=900` reached.
-15:14:19 | INFO     | automl_pinn | Trial 056 | residual-MSE = 1.411163e-01
-15:14:19 | INFO     | automl_pinn | Trial 056 completed | value=1.411163e-01 | best=4.732529e-03
-15:14:19 | INFO     | automl_pinn | Trial 057 | layers=4 neurons=116 act=softplus opt=adam  epochs=800 colloc=random fourier=False causal=0.00 params=41181
-GPU available: True (cuda), used: True
-TPU available: False, using: 0 TPU cores
-💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
-/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
 `Trainer.fit` stopped: `max_epochs=800` reached.
-15:15:04 | INFO     | automl_pinn | Trial 057 | residual-MSE = 6.273604e-03
-15:15:04 | INFO     | automl_pinn | Trial 057 completed | value=6.273604e-03 | best=4.732529e-03
-15:15:04 | INFO     | automl_pinn | Trial 058 | layers=4 neurons=112 act=softplus opt=adamw epochs=900 colloc=random fourier=False causal=0.00 params=38417
+17:59:25 | INFO     | automl_pinn | Trial 011 | residual-MSE = 5.071708e-03
+17:59:25 | INFO     | automl_pinn | Trial 011 completed | value=5.071708e-03 | best=5.071708e-03
+17:59:25 | INFO     | automl_pinn | Trial 012 | layers=5 neurons=80 act=softplus opt=adamw epochs=800 colloc=lh     fourier=False causal=0.00 params=26241
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=800` reached.
+18:00:14 | INFO     | automl_pinn | Trial 012 | residual-MSE = 6.208788e-03
+18:00:14 | INFO     | automl_pinn | Trial 012 completed | value=6.208788e-03 | best=5.071708e-03
+18:00:14 | INFO     | automl_pinn | Trial 013 | layers=6 neurons=116 act=softplus opt=adamw epochs=800 colloc=random fourier=False causal=0.00 params=68325
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=800` reached.
+18:01:08 | INFO     | automl_pinn | Trial 013 | residual-MSE = 5.395410e-03
+18:01:08 | INFO     | automl_pinn | Trial 013 completed | value=5.395410e-03 | best=5.071708e-03
+18:01:08 | INFO     | automl_pinn | Trial 014 | layers=5 neurons=84 act=softplus opt=adamw epochs=900 colloc=random fourier=False causal=0.00 params=28897
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
 `Trainer.fit` stopped: `max_epochs=900` reached.
-15:15:54 | INFO     | automl_pinn | Trial 058 | residual-MSE = 5.824484e-03
-15:15:54 | INFO     | automl_pinn | Trial 058 completed | value=5.824484e-03 | best=4.732529e-03
-15:15:55 | INFO     | automl_pinn | Trial 059 | layers=4 neurons=108 act=softplus opt=adam  epochs=900 colloc=lh     fourier=False causal=0.00 params=35749
+18:02:03 | INFO     | automl_pinn | Trial 014 | residual-MSE = 1.442570e-01
+18:02:03 | INFO     | automl_pinn | Trial 014 completed | value=1.442570e-01 | best=5.071708e-03
+18:02:03 | INFO     | automl_pinn | Trial 015 | layers=5 neurons=116 act=softplus opt=adamw epochs=800 colloc=lh     fourier=False causal=0.00 params=54753
 GPU available: True (cuda), used: True
 TPU available: False, using: 0 TPU cores
 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
 /home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
-💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=800` reached.
+18:02:52 | INFO     | automl_pinn | Trial 015 | residual-MSE = 4.939640e-02
+18:02:52 | INFO     | automl_pinn | Trial 015 completed | value=4.939640e-02 | best=5.071708e-03
+18:02:52 | INFO     | automl_pinn | Trial 016 | layers=6 neurons=96 act=softplus opt=adamw epochs=1000 colloc=lh     fourier=False causal=0.00 params=46945
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=1000` reached.
+18:03:59 | INFO     | automl_pinn | Trial 016 | residual-MSE = 2.055507e-01
+18:03:59 | INFO     | automl_pinn | Trial 016 completed | value=2.055507e-01 | best=5.071708e-03
+18:03:59 | INFO     | automl_pinn | Trial 017 | layers=5 neurons=64 act=softplus opt=adamw epochs=700 colloc=random fourier=False causal=0.00 params=16897
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=700` reached.
+18:04:41 | INFO     | automl_pinn | Trial 017 | residual-MSE = 6.415275e-03
+18:04:41 | INFO     | automl_pinn | Trial 017 completed | value=6.415275e-03 | best=5.071708e-03
+18:04:41 | INFO     | automl_pinn | Trial 018 | layers=4 neurons=108 act=softplus opt=adam  epochs=800 colloc=lh     fourier=False causal=0.00 params=35749
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=402` reached.
+18:05:04 | INFO     | automl_pinn | Trial 018 | L-BFGS phase: adam_epochs=402 lbfgs_epochs=398 lbfgs_lr=0.073 changing_point=0.50
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+/home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
+/home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_epochs=398` reached.
+18:13:29 | INFO     | automl_pinn | Trial 018 | residual-MSE = 2.788079e-01
+18:13:29 | INFO     | automl_pinn | Trial 018 completed | value=2.788079e-01 | best=5.071708e-03
+18:13:29 | INFO     | automl_pinn | Trial 019 | layers=6 neurons=72 act=softplus opt=adamw epochs=900 colloc=random fourier=False causal=0.00 params=26569
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/user/.local/lib/python3.10/site-packages/pina/trainer.py: UserWarning: Compilation is disabled for Python 3.14+ and for Windows.
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/trainer/configuration_validator.py: PossibleUserWarning: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
 /home/user/.local/lib/python3.10/site-packages/pina/solver/physics_informed_solver/pinn_interface.py: UserWarning: Compilation is disabled for torch >= 2.8. Forcing compilation may cause runtime errors or instability.
 LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [2]
 /home/user/.local/lib/python3.10/site-packages/lightning/pytorch/utilities/_pytree.py: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
 `Trainer.fit` stopped: `max_epochs=900` reached.
-15:16:43 | INFO     | automl_pinn | Trial 059 | residual-MSE = 6.294884e-03
-15:16:43 | INFO     | automl_pinn | Trial 059 completed | value=6.294884e-03 | best=4.732529e-03
-15:16:43 | INFO     | automl_pinn | Best parameters saved to logs/burgers/best_params.json
-15:16:43 | INFO     | automl_pinn | Top-10 parameters saved to logs/burgers/top10_params.json
+18:14:28 | INFO     | automl_pinn | Trial 019 | residual-MSE = 5.706358e-03
+18:14:28 | INFO     | automl_pinn | Trial 019 completed | value=5.706358e-03 | best=5.071708e-03
+18:14:28 | INFO     | automl_pinn | Best parameters saved to logs/burgers/best_params.json
+18:14:28 | INFO     | automl_pinn | Top-10 parameters saved to logs/burgers/top10_params.json
 
 ============================================================
   RESULTS: automl_pinn_v2_burgers
 ============================================================
-  Best trial  : #42
-  Best value  : 4.732529e-03
+  Best trial  : #11
+  Best value  : 5.071708e-03
   Parameters  :
     n_layers        = 5
-    n_neurons       = 116
+    n_neurons       = 92
     activation      = softplus
     optimizer       = adamw
     epochs          = 800
     colloc_mode     = random
-    lr              = 0.00018095134163109282
+    use_lbfgs       = no
+    lr              = 0.0003391606276425496
 ============================================================
 

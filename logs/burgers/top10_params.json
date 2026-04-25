@@ -1,142 +1,152 @@
 [
   {
     "rank": 1,
-    "trial": 42,
-    "value": 0.004732529167085886,
+    "trial": 11,
+    "value": 0.005071708466857672,
     "params": {
       "n_layers": 5,
-      "n_neurons": 116,
+      "n_neurons": 92,
       "activation": "softplus",
       "optimizer": "adamw",
       "epochs": 800,
       "colloc_mode": "random",
-      "lr": 0.00018095134163109282
+      "use_lbfgs": "no",
+      "lr": 0.0003391606276425496
     }
   },
   {
     "rank": 2,
-    "trial": 49,
-    "value": 0.004891359247267246,
+    "trial": 5,
+    "value": 0.005171023774892092,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 108,
+      "n_layers": 5,
+      "n_neurons": 124,
       "activation": "softplus",
-      "optimizer": "adam",
-      "epochs": 900,
-      "colloc_mode": "random",
-      "lr": 0.0001757930877906702
+      "optimizer": "adamw",
+      "epochs": 700,
+      "colloc_mode": "lh",
+      "use_lbfgs": "no",
+      "lr": 0.00040375061884407573
     }
   },
   {
     "rank": 3,
-    "trial": 3,
-    "value": 0.004894942976534367,
+    "trial": 13,
+    "value": 0.0053954096511006355,
     "params": {
-      "n_layers": 4,
+      "n_layers": 6,
       "n_neurons": 116,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 900,
-      "colloc_mode": "lh",
-      "lr": 0.00019485671251272575
+      "epochs": 800,
+      "colloc_mode": "random",
+      "use_lbfgs": "no",
+      "lr": 0.0001030571745167696
     }
   },
   {
     "rank": 4,
-    "trial": 34,
-    "value": 0.004909155890345573,
+    "trial": 9,
+    "value": 0.005617944058030844,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 100,
+      "n_layers": 5,
+      "n_neurons": 92,
       "activation": "softplus",
-      "optimizer": "adam",
-      "epochs": 800,
+      "optimizer": "adamw",
+      "epochs": 700,
       "colloc_mode": "random",
-      "lr": 0.0005049620634718716
+      "use_lbfgs": "no",
+      "lr": 0.0002651795441046286
     }
   },
   {
     "rank": 5,
-    "trial": 51,
-    "value": 0.005084336269646883,
+    "trial": 19,
+    "value": 0.00570635823532939,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 108,
+      "n_layers": 6,
+      "n_neurons": 72,
       "activation": "softplus",
-      "optimizer": "adam",
+      "optimizer": "adamw",
       "epochs": 900,
       "colloc_mode": "random",
-      "lr": 0.00017149856830676126
+      "use_lbfgs": "no",
+      "lr": 0.00017209356107275437
     }
   },
   {
     "rank": 6,
-    "trial": 22,
-    "value": 0.005229294300079346,
+    "trial": 2,
+    "value": 0.005791880190372467,
     "params": {
-      "n_layers": 5,
+      "n_layers": 4,
       "n_neurons": 88,
       "activation": "softplus",
-      "optimizer": "adam",
-      "epochs": 900,
-      "colloc_mode": "random",
-      "lr": 0.0001691116945352996
+      "optimizer": "adamw",
+      "epochs": 700,
+      "colloc_mode": "lh",
+      "use_lbfgs": "no",
+      "lr": 0.00019485671251272575
     }
   },
   {
     "rank": 7,
-    "trial": 52,
-    "value": 0.005239266902208328,
+    "trial": 12,
+    "value": 0.006208788137882948,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 108,
+      "n_layers": 5,
+      "n_neurons": 80,
       "activation": "softplus",
-      "optimizer": "adam",
-      "epochs": 900,
-      "colloc_mode": "random",
-      "lr": 0.0001743572021421585
+      "optimizer": "adamw",
+      "epochs": 800,
+      "colloc_mode": "lh",
+      "use_lbfgs": "no",
+      "lr": 0.0004537644814170718
     }
   },
   {
     "rank": 8,
-    "trial": 29,
-    "value": 0.005369723774492741,
+    "trial": 17,
+    "value": 0.006415275391191244,
     "params": {
       "n_layers": 5,
-      "n_neurons": 100,
+      "n_neurons": 64,
       "activation": "softplus",
-      "optimizer": "adam",
+      "optimizer": "adamw",
       "epochs": 700,
       "colloc_mode": "random",
-      "lr": 0.00019429337968039455
+      "use_lbfgs": "no",
+      "lr": 0.0001037179762827831
     }
   },
   {
     "rank": 9,
     "trial": 1,
-    "value": 0.005372717510908842,
+    "value": 0.006839200388640165,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 112,
+      "n_layers": 6,
+      "n_neurons": 76,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 1000,
+      "epochs": 800,
       "colloc_mode": "random",
-      "lr": 0.0002049268011541737
+      "use_lbfgs": "no",
+      "lr": 0.00017258215396625024
     }
   },
   {
     "rank": 10,
-    "trial": 19,
-    "value": 0.005490771494805813,
+    "trial": 15,
+    "value": 0.049396395683288574,
     "params": {
       "n_layers": 5,
-      "n_neurons": 88,
+      "n_neurons": 116,
       "activation": "softplus",
-      "optimizer": "adam",
-      "epochs": 900,
-      "colloc_mode": "random",
-      "lr": 0.00016764347652829746
+      "optimizer": "adamw",
+      "epochs": 800,
+      "colloc_mode": "lh",
+      "use_lbfgs": "no",
+      "lr": 0.0004508674885439537
     }
   }
 ]
