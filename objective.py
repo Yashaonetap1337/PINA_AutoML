@@ -5,7 +5,8 @@ Optuna objective function and validation metrics.
 from __future__ import annotations
 
 import logging
-from typing import Dict, List, Optional, Tuple, Type
+import math
+from typing import Callable, Dict, List, Optional, Tuple, Type
 
 import optuna
 import torch
@@ -36,6 +37,8 @@ def make_objective(
     domain_ranges = getattr(problem_cls, "domain_ranges", [(-1.0, 1.0), (0.0, 1.0)])
     input_dim     = len(input_labels)
     output_dim    = len(getattr(problem_cls, "output_variables", ["u"]))
+    # exact_solution is optional — not all problems have an analytical solution
+    exact_fn: Optional[Callable] = getattr(problem_cls, "exact_solution", None)
 
     def objective(trial: Trial) -> float:
         # 1. Build model
@@ -82,21 +85,77 @@ def make_objective(
             logger.warning("Trial %03d FAILED: %s", trial.number, exc)
             raise optuna.exceptions.TrialPruned()
 
-        # 5. Validation
-        mse = compute_validation_mse(model, n_val, input_labels, domain_ranges)
-        logger.info("Trial %03d | MSE = %.6e", trial.number, mse)
-        return mse
+        # 5. Validation — relative L2 error if exact solution is available,
+        #    otherwise residual-based MSE as a fallback.
+        if exact_fn is not None:
+            metric = compute_relative_l2(
+                model, exact_fn, n_val, input_labels, domain_ranges, problem_kwargs
+            )
+            metric_name = "rel-L2"
+        else:
+            metric = compute_residual_mse(
+                model, problem, n_val, input_labels, domain_ranges
+            )
+            metric_name = "residual-MSE"
+
+        logger.info("Trial %03d | %s = %.6e", trial.number, metric_name, metric)
+        return metric
 
     return objective
 
 
-def compute_validation_mse(
-    model: nn.Module,
-    n_val: int,
-    input_labels: List[str],
+# ──────────────────────────────────────────────────────────────────────────────
+#  Validation helpers
+# ──────────────────────────────────────────────────────────────────────────────
+
+def compute_relative_l2(
+    model:         nn.Module,
+    exact_fn:      Callable,
+    n_val:         int,
+    input_labels:  List[str],
+    domain_ranges: List[Tuple[float, float]],
+    problem_kwargs: Dict,
+) -> float:
+    """
+    Relative L2 error:   ||u_pred - u_exact||_2 / ||u_exact||_2
+
+    exact_fn(coords, **problem_kwargs) -> torch.Tensor of shape (n_val, 1)
+    coords is a dict {label: tensor} for convenience.
+    """
+    model.eval()
+    with torch.no_grad():
+        cols = []
+        for lo, hi in domain_ranges:
+            cols.append(torch.empty(n_val, 1).uniform_(lo, hi))
+        inp = LabelTensor(torch.cat(cols, dim=1), input_labels)
+
+        u_pred = model(inp)                              # (n_val, 1)
+
+        # Build a plain dict for exact_fn so it does not need LabelTensor
+        coords = {lbl: inp[:, [i]] for i, lbl in enumerate(input_labels)}
+        u_exact = exact_fn(coords, **problem_kwargs)     # (n_val, 1)
+
+        num   = torch.linalg.norm(u_pred - u_exact)
+        denom = torch.linalg.norm(u_exact) + 1e-10      # avoid div-by-zero
+        rel_l2 = float((num / denom).item())
+
+    model.train()
+    return rel_l2
+
+
+def compute_residual_mse(
+    model:         nn.Module,
+    problem,
+    n_val:         int,
+    input_labels:  List[str],
     domain_ranges: List[Tuple[float, float]],
 ) -> float:
-    """Compute MSE of network output on random validation points."""
+    """
+    Fallback metric for problems without an exact solution.
+    Samples random interior points and computes mean squared PDE residual.
+    NOTE: lower residual does NOT always mean better solution, but it is a
+    reasonable proxy when no ground truth is available.
+    """
     model.eval()
     with torch.no_grad():
         cols = []
