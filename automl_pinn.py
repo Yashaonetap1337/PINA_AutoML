@@ -127,14 +127,15 @@ PROBLEM_SEARCH_SPACES = {
 
 # Generic space used with --use_generic or for problems not in the map
 GENERIC_SPACE = SearchSpace(
-    n_layers_min=2,   n_layers_max=6,
-    n_neurons_min=32, n_neurons_max=128,
+    n_layers_min=2,   n_layers_max=10,
+    n_neurons_min=32, n_neurons_max=256,
     activations=["tanh", "sin", "softplus"],
     optimizers=["adam", "adamw"],
     epochs_min=500,   epochs_max=1000,
     collocation_modes=["random", "lh"],
     search_fourier=True,
     search_causal=True,
+    search_lbfgs=True,
 )
 
 
@@ -144,8 +145,10 @@ def main() -> None:
     parser.add_argument("--problem",     type=str, default="burgers", choices=available)
     parser.add_argument("--n_trials",    type=int, default=50)
     parser.add_argument("--storage",     type=str, default=None)
-    parser.add_argument("--use_generic", action="store_true",
-                        help="Use generic search space (for ablation / new problems)")
+    parser.add_argument("--use_generic", action="store_true", default=True,
+                        help="Use generic search space (default: True for fair comparison)")
+    parser.add_argument("--problem_specific", action="store_true", default=False,
+                        help="Use problem-specific search space instead of generic")
     args = parser.parse_args()
 
     if args.storage is None:
@@ -153,15 +156,16 @@ def main() -> None:
 
     entry = PROBLEM_REGISTRY[args.problem]
 
-    if args.use_generic:
-        space = GENERIC_SPACE
-        logger.info("Using GENERIC search space")
-    else:
+    if args.problem_specific:
         space = PROBLEM_SEARCH_SPACES.get(args.problem, GENERIC_SPACE)
         logger.info("Using PROBLEM-SPECIFIC search space for '%s'", args.problem)
+    else:
+        space = GENERIC_SPACE
+        logger.info("Using GENERIC search space")
 
+    version = "v3_generic" if (args.use_generic or not args.problem_specific) else "v3_specific"
     cfg = StudyConfig(
-        study_name=f"automl_pinn_v2_{args.problem}",
+        study_name=f"automl_pinn_{version}_{args.problem}",
         n_trials=args.n_trials,
         n_jobs=1,
         storage=args.storage,
@@ -169,7 +173,8 @@ def main() -> None:
         pruner="median",
     )
 
-    logger.info("Problem: %s (%s)", args.problem, entry["type"])
+    logger.info("Problem: %s (%s) | space: %s | trials: %d",
+                args.problem, entry["type"], version, args.n_trials)
     run_study(
         study_cfg=cfg,
         problem_cls=entry["cls"],

@@ -1,164 +1,172 @@
 [
   {
     "rank": 1,
-    "trial": 0,
-    "value": 0.16674190759658813,
+    "trial": 7,
+    "value": 0.14758314192295074,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 128,
+      "n_layers": 9,
+      "n_neurons": 236,
       "activation": "tanh",
-      "optimizer": "adam",
-      "epochs": 800,
-      "colloc_mode": "random",
-      "causal_eps": 0.4160439645256604,
+      "optimizer": "adamw",
+      "epochs": 1000,
+      "colloc_mode": "lh",
+      "use_fourier": "yes",
+      "causal_eps": 0.002775737535769128,
       "use_lbfgs": "no",
-      "lr": 0.002595942550311264
+      "lr": 0.0003540887158475057
     }
   },
   {
     "rank": 2,
-    "trial": 6,
-    "value": 0.18178284168243408,
+    "trial": 76,
+    "value": 0.16394533216953278,
     "params": {
-      "n_layers": 6,
-      "n_neurons": 104,
-      "activation": "tanh",
+      "n_layers": 3,
+      "n_neurons": 216,
+      "activation": "sin",
       "optimizer": "adamw",
       "epochs": 1000,
-      "colloc_mode": "lh",
-      "causal_eps": 0.05580959150991868,
+      "colloc_mode": "random",
+      "use_fourier": "yes",
+      "causal_eps": 0.03405325297853376,
       "use_lbfgs": "no",
-      "lr": 0.001961331382415546
+      "lr": 0.0003140944135651105
     }
   },
   {
     "rank": 3,
-    "trial": 3,
-    "value": 0.18727047741413116,
+    "trial": 81,
+    "value": 0.17545095086097717,
     "params": {
       "n_layers": 4,
-      "n_neurons": 64,
-      "activation": "tanh",
-      "optimizer": "adam",
-      "epochs": 900,
+      "n_neurons": 208,
+      "activation": "sin",
+      "optimizer": "adamw",
+      "epochs": 1000,
       "colloc_mode": "random",
-      "causal_eps": 3.8589082671053854,
+      "use_fourier": "yes",
+      "causal_eps": 0.1937712333846937,
       "use_lbfgs": "no",
-      "lr": 0.00331348361550895
+      "lr": 0.00030553435858613083
     }
   },
   {
     "rank": 4,
-    "trial": 16,
-    "value": 0.19496563076972961,
+    "trial": 96,
+    "value": 0.1763264536857605,
     "params": {
-      "n_layers": 3,
-      "n_neurons": 104,
-      "activation": "tanh",
+      "n_layers": 5,
+      "n_neurons": 120,
+      "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 1000,
+      "epochs": 900,
       "colloc_mode": "random",
-      "causal_eps": 0.0059533691645146025,
+      "use_fourier": "yes",
+      "causal_eps": 0.005115907031327396,
       "use_lbfgs": "no",
-      "lr": 0.0005110878139041243
+      "lr": 0.00036330234429588995
     }
   },
   {
     "rank": 5,
-    "trial": 18,
-    "value": 0.19603809714317322,
+    "trial": 86,
+    "value": 0.17653314769268036,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 80,
-      "activation": "tanh",
+      "n_layers": 4,
+      "n_neurons": 136,
+      "activation": "sin",
       "optimizer": "adamw",
       "epochs": 900,
       "colloc_mode": "random",
-      "causal_eps": 0.09485286414694287,
+      "use_fourier": "yes",
+      "causal_eps": 0.286814407117326,
       "use_lbfgs": "no",
-      "lr": 0.00040999932044804215
+      "lr": 0.00035239912201163727
     }
   },
   {
     "rank": 6,
-    "trial": 14,
-    "value": 0.19910912215709686,
+    "trial": 57,
+    "value": 0.1781885027885437,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 128,
+      "n_layers": 5,
+      "n_neurons": 240,
       "activation": "tanh",
       "optimizer": "adamw",
       "epochs": 1000,
       "colloc_mode": "lh",
-      "causal_eps": 0.2761318149267915,
+      "use_fourier": "no",
+      "causal_eps": 3.2292994975947997,
       "use_lbfgs": "no",
-      "lr": 0.0013924023356399757
+      "lr": 0.0017358185169472635
     }
   },
   {
     "rank": 7,
-    "trial": 15,
-    "value": 0.20160123705863953,
+    "trial": 85,
+    "value": 0.17873981595039368,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 88,
-      "activation": "tanh",
+      "n_layers": 4,
+      "n_neurons": 140,
+      "activation": "sin",
       "optimizer": "adamw",
       "epochs": 900,
-      "colloc_mode": "lh",
-      "causal_eps": 0.05067817032043642,
+      "colloc_mode": "random",
+      "use_fourier": "yes",
+      "causal_eps": 0.2497482875862458,
       "use_lbfgs": "no",
-      "lr": 0.004948077061955756
+      "lr": 0.0004590321230488749
     }
   },
   {
     "rank": 8,
-    "trial": 13,
-    "value": 0.20425836741924286,
+    "trial": 28,
+    "value": 0.17929843068122864,
     "params": {
-      "n_layers": 6,
-      "n_neurons": 100,
-      "activation": "tanh",
+      "n_layers": 5,
+      "n_neurons": 124,
+      "activation": "sin",
       "optimizer": "adamw",
       "epochs": 900,
-      "colloc_mode": "random",
-      "causal_eps": 0.05731227681930963,
+      "colloc_mode": "lh",
+      "use_fourier": "yes",
+      "causal_eps": 1.4532647017775613,
       "use_lbfgs": "no",
-      "lr": 0.0011348672049028973
+      "lr": 0.0005281751954747052
     }
   },
   {
     "rank": 9,
-    "trial": 8,
-    "value": 0.20499707758426666,
+    "trial": 66,
+    "value": 0.1794368028640747,
     "params": {
       "n_layers": 4,
-      "n_neurons": 112,
-      "activation": "tanh",
-      "optimizer": "adam",
+      "n_neurons": 180,
+      "activation": "sin",
+      "optimizer": "adamw",
       "epochs": 1000,
-      "colloc_mode": "random",
-      "causal_eps": 1.6730409962757933,
-      "use_lbfgs": "yes",
-      "changing_point": 0.8570235993959912,
-      "lbfgs_lr": 0.1198628179990118,
-      "lr": 0.002354054991673985
+      "colloc_mode": "lh",
+      "use_fourier": "yes",
+      "causal_eps": 0.007017394401730416,
+      "use_lbfgs": "no",
+      "lr": 0.0004476458549353946
     }
   },
   {
     "rank": 10,
-    "trial": 12,
-    "value": 0.20649394392967224,
+    "trial": 68,
+    "value": 0.18063460290431976,
     "params": {
-      "n_layers": 6,
-      "n_neurons": 124,
-      "activation": "tanh",
+      "n_layers": 4,
+      "n_neurons": 208,
+      "activation": "sin",
       "optimizer": "adamw",
       "epochs": 1000,
       "colloc_mode": "lh",
-      "causal_eps": 0.13582224216624417,
+      "use_fourier": "yes",
+      "causal_eps": 0.006664366732324525,
       "use_lbfgs": "no",
-      "lr": 0.0011616558281135497
+      "lr": 0.000394957599712971
     }
   }
 ]

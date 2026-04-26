@@ -2,151 +2,171 @@
   {
     "rank": 1,
     "trial": 11,
-    "value": 0.005071708466857672,
+    "value": 1.4049220453671296e-06,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 92,
+      "n_layers": 7,
+      "n_neurons": 32,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 800,
+      "epochs": 500,
       "colloc_mode": "random",
+      "use_fourier": "no",
+      "causal_eps": 0.019338125017298213,
       "use_lbfgs": "no",
-      "lr": 0.0003391606276425496
+      "lr": 0.00010175313334114822
     }
   },
   {
     "rank": 2,
-    "trial": 5,
-    "value": 0.005171023774892092,
+    "trial": 99,
+    "value": 7.587070740555646e-06,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 124,
+      "n_layers": 7,
+      "n_neurons": 36,
       "activation": "softplus",
-      "optimizer": "adamw",
-      "epochs": 700,
-      "colloc_mode": "lh",
+      "optimizer": "adam",
+      "epochs": 500,
+      "colloc_mode": "random",
+      "use_fourier": "yes",
+      "causal_eps": 0.03442252140284897,
       "use_lbfgs": "no",
-      "lr": 0.00040375061884407573
+      "lr": 0.00017659108818955652
     }
   },
   {
     "rank": 3,
-    "trial": 13,
-    "value": 0.0053954096511006355,
+    "trial": 91,
+    "value": 1.0952131560770795e-05,
     "params": {
-      "n_layers": 6,
-      "n_neurons": 116,
+      "n_layers": 7,
+      "n_neurons": 52,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 800,
+      "epochs": 500,
       "colloc_mode": "random",
+      "use_fourier": "yes",
+      "causal_eps": 0.020283896978579706,
       "use_lbfgs": "no",
-      "lr": 0.0001030571745167696
+      "lr": 0.00010610455106364087
     }
   },
   {
     "rank": 4,
-    "trial": 9,
-    "value": 0.005617944058030844,
+    "trial": 34,
+    "value": 1.2703264474112075e-05,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 92,
+      "n_layers": 7,
+      "n_neurons": 32,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 700,
+      "epochs": 500,
       "colloc_mode": "random",
+      "use_fourier": "no",
+      "causal_eps": 0.022131658844066163,
       "use_lbfgs": "no",
-      "lr": 0.0002651795441046286
+      "lr": 0.00011212422762124597
     }
   },
   {
     "rank": 5,
-    "trial": 19,
-    "value": 0.00570635823532939,
+    "trial": 58,
+    "value": 2.356565346417483e-05,
     "params": {
-      "n_layers": 6,
-      "n_neurons": 72,
+      "n_layers": 7,
+      "n_neurons": 32,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 900,
+      "epochs": 600,
       "colloc_mode": "random",
+      "use_fourier": "no",
+      "causal_eps": 0.018489668947942586,
       "use_lbfgs": "no",
-      "lr": 0.00017209356107275437
+      "lr": 0.00010096481613662375
     }
   },
   {
     "rank": 6,
-    "trial": 2,
-    "value": 0.005791880190372467,
+    "trial": 77,
+    "value": 2.967872569570318e-05,
     "params": {
-      "n_layers": 4,
-      "n_neurons": 88,
+      "n_layers": 7,
+      "n_neurons": 32,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 700,
-      "colloc_mode": "lh",
+      "epochs": 600,
+      "colloc_mode": "random",
+      "use_fourier": "no",
+      "causal_eps": 0.015994804703451743,
       "use_lbfgs": "no",
-      "lr": 0.00019485671251272575
+      "lr": 0.0001172813025364463
     }
   },
   {
     "rank": 7,
-    "trial": 12,
-    "value": 0.006208788137882948,
+    "trial": 46,
+    "value": 3.38446261594072e-05,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 80,
+      "n_layers": 8,
+      "n_neurons": 32,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 800,
-      "colloc_mode": "lh",
+      "epochs": 500,
+      "colloc_mode": "random",
+      "use_fourier": "no",
+      "causal_eps": 0.03490000213939039,
       "use_lbfgs": "no",
-      "lr": 0.0004537644814170718
+      "lr": 0.0001172437141776998
     }
   },
   {
     "rank": 8,
-    "trial": 17,
-    "value": 0.006415275391191244,
+    "trial": 98,
+    "value": 3.798585748882033e-05,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 64,
+      "n_layers": 7,
+      "n_neurons": 40,
       "activation": "softplus",
-      "optimizer": "adamw",
-      "epochs": 700,
+      "optimizer": "adam",
+      "epochs": 500,
       "colloc_mode": "random",
+      "use_fourier": "yes",
+      "causal_eps": 0.01984919163340795,
       "use_lbfgs": "no",
-      "lr": 0.0001037179762827831
+      "lr": 0.00012211798013451222
     }
   },
   {
     "rank": 9,
-    "trial": 1,
-    "value": 0.006839200388640165,
+    "trial": 94,
+    "value": 4.9416270485380664e-05,
     "params": {
-      "n_layers": 6,
-      "n_neurons": 76,
+      "n_layers": 7,
+      "n_neurons": 64,
       "activation": "softplus",
-      "optimizer": "adamw",
-      "epochs": 800,
+      "optimizer": "adam",
+      "epochs": 500,
       "colloc_mode": "random",
+      "use_fourier": "yes",
+      "causal_eps": 0.047056954992374535,
       "use_lbfgs": "no",
-      "lr": 0.00017258215396625024
+      "lr": 0.0001092723905347073
     }
   },
   {
     "rank": 10,
-    "trial": 15,
-    "value": 0.049396395683288574,
+    "trial": 67,
+    "value": 5.440171662485227e-05,
     "params": {
-      "n_layers": 5,
-      "n_neurons": 116,
+      "n_layers": 7,
+      "n_neurons": 48,
       "activation": "softplus",
       "optimizer": "adamw",
-      "epochs": 800,
-      "colloc_mode": "lh",
+      "epochs": 500,
+      "colloc_mode": "random",
+      "use_fourier": "no",
+      "causal_eps": 0.006530870905136868,
       "use_lbfgs": "no",
-      "lr": 0.0004508674885439537
+      "lr": 0.00011339641661953905
     }
   }
 ]

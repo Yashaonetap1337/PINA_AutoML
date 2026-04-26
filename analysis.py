@@ -58,13 +58,16 @@ HP_NAMES = ["n_layers", "n_neurons", "activation", "optimizer", "epochs", "lr"]
 # ──────────────────────────────────────────────────────────────────────────────
 
 def load_study(problem_name: str, storage: str) -> Optional[optuna.Study]:
-    study_name = f"automl_pinn_v2_{problem_name}"
-    try:
-        study = optuna.load_study(study_name=study_name, storage=storage)
-        return study
-    except Exception as e:
-        print(f"  [WARN] Could not load study '{study_name}': {e}")
-        return None
+    # Ищем study в порядке приоритета: v3_generic → v3_specific → v2
+    for version in ["v3_generic", "v3_specific", "v2"]:
+        study_name = f"automl_pinn_{version}_{problem_name}"
+        try:
+            study = optuna.load_study(study_name=study_name, storage=storage)
+            return study
+        except Exception:
+            continue
+    print(f"  [WARN] Could not load any study for '{problem_name}'")
+    return None
 
 
 def collect_all_trials(log_root: str = "logs") -> pd.DataFrame:
@@ -190,7 +193,7 @@ def plot_boxplots(df: pd.DataFrame, out_dir: str) -> None:
         q = g["value"].quantile(0.20)
         return g[g["value"] <= q]
 
-    df_top = df.groupby("problem", group_keys=False).apply(top20)
+    df_top = df.groupby("problem", group_keys=False).apply(top20, include_groups=False)
 
     n_hp = len(numeric_hps)
     fig, axes = plt.subplots(1, n_hp, figsize=(4 * n_hp, 4))
@@ -202,7 +205,7 @@ def plot_boxplots(df: pd.DataFrame, out_dir: str) -> None:
             df_top[df_top["pde_type"] == t][hp].dropna().values
             for t in TYPE_ORDER
         ]
-        bp = ax.boxplot(data_by_type, labels=TYPE_ORDER, patch_artist=True,
+        bp = ax.boxplot(data_by_type, tick_labels=TYPE_ORDER, patch_artist=True,
                         medianprops=dict(color="black", linewidth=1.5))
         for patch, t in zip(bp["boxes"], TYPE_ORDER):
             patch.set_facecolor(TYPE_COLORS[t])
@@ -229,7 +232,7 @@ def plot_activation_frequency(df: pd.DataFrame, out_dir: str) -> None:
         q = g["value"].quantile(0.20)
         return g[g["value"] <= q]
 
-    df_top = df.groupby("problem", group_keys=False).apply(top20)
+    df_top = df.groupby("problem", group_keys=False).apply(top20, include_groups=False)
     acts = df_top["activation"].unique()
 
     fig, axes = plt.subplots(1, len(TYPE_ORDER), figsize=(4 * len(TYPE_ORDER), 3.5),
@@ -267,7 +270,7 @@ def plot_importance_by_type(log_root: str, out_dir: str) -> None:
             continue
         try:
             study = optuna.load_study(
-                study_name=f"automl_pinn_v2_{problem_name}",
+                study_name=f"automl_pinn_v3_generic_{problem_name}",
                 storage=f"sqlite:///{db_path}",
             )
             imp = get_param_importances(study, evaluator=evaluator)

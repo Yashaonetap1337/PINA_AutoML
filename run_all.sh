@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-N_TRIALS="${N_TRIALS:-20}"
+N_TRIALS="${N_TRIALS:-100}"
 
 PROBLEMS=(poisson laplace burgers heat allen_cahn wave advection)
 
