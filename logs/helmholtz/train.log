@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/project/PINA_AutoML/automl_pinn.py", line 31, in <module>
+    from study import StudyConfig, run_study
+  File "/home/user/project/PINA_AutoML/study.py", line 16, in <module>
+    from objective import make_objective
+  File "/home/user/project/PINA_AutoML/objective.py", line 24, in <module>
+    from reference_solutions import load_reference, interpolate_reference
+  File "/home/user/project/PINA_AutoML/reference_solutions.py", line 23, in <module>
+    from scipy.integrate import solve_ivp
+ModuleNotFoundError: No module named 'scipy'

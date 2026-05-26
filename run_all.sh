@@ -14,9 +14,9 @@
 
 set -euo pipefail
 
-N_TRIALS="${N_TRIALS:-100}"
+N_TRIALS="${N_TRIALS:-50}"
 
-PROBLEMS=(poisson laplace burgers heat allen_cahn wave advection)
+PROBLEMS=(poisson laplace helmholtz burgers heat allen_cahn fisher_kpp wave advection klein_gordon)
 
 echo "Starting ${#PROBLEMS[@]} problems with ${N_TRIALS} trials each..."
 

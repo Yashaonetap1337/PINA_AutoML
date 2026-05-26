@@ -161,9 +161,9 @@ def plot_1d_time(problem_name, grids, u_pinn, u_exact, input_labels,
     U_pinn  = u_pinn.reshape(nx, nt)
     U_exact = u_exact.reshape(nx, nt) if u_exact is not None else None
 
-    n_cols = 3 if U_exact is not None else 2
-    fig = plt.figure(figsize=(5 * n_cols, 10))
-    gs  = gridspec.GridSpec(2, n_cols, hspace=0.4, wspace=0.35)
+    n_cols = 3 if U_exact is not None else 1
+    fig = plt.figure(figsize=(5 * n_cols, 4.5))
+    gs  = gridspec.GridSpec(1, n_cols, hspace=0.4, wspace=0.35)
 
     vmin = U_exact.min() if U_exact is not None else U_pinn.min()
     vmax = U_exact.max() if U_exact is not None else U_pinn.max()
@@ -176,7 +176,6 @@ def plot_1d_time(problem_name, grids, u_pinn, u_exact, input_labels,
     ax.set_title("PINN решение")
     ax.set_xlabel(input_labels[1]); ax.set_ylabel(input_labels[0])
 
-    # Heatmap exact
     if U_exact is not None:
         ax2 = fig.add_subplot(gs[0, 1])
         c2  = ax2.pcolormesh(T, X, U_exact, **kw)
@@ -184,36 +183,12 @@ def plot_1d_time(problem_name, grids, u_pinn, u_exact, input_labels,
         ax2.set_title("Точное решение")
         ax2.set_xlabel(input_labels[1]); ax2.set_ylabel(input_labels[0])
 
-        # Heatmap ошибки
         ax3 = fig.add_subplot(gs[0, 2])
         err = np.abs(U_pinn - U_exact)
         c3  = ax3.pcolormesh(T, X, err, shading="auto", cmap="hot_r")
         fig.colorbar(c3, ax=ax3)
         ax3.set_title(f"|PINN − exact|  (rel-L2={params.get('value','?'):.3e})")
         ax3.set_xlabel(input_labels[1]); ax3.set_ylabel(input_labels[0])
-
-    # Срезы по времени
-    ax_sl = fig.add_subplot(gs[1, :])
-    t_arr = T[0, :]
-    x_arr = X[:, 0]
-    indices = np.linspace(0, nt - 1, min(5, nt), dtype=int)
-    colors_sl = plt.cm.viridis(np.linspace(0, 1, len(indices)))
-
-    for idx, color in zip(indices, colors_sl):
-        t_val = t_arr[idx]
-        ax_sl.plot(x_arr, U_pinn[:, idx], color=color,
-                   linewidth=2, label=f"PINN t={t_val:.2f}")
-        if U_exact is not None:
-            ax_sl.plot(x_arr, U_exact[:, idx], color=color,
-                       linewidth=1.5, linestyle="--", alpha=0.8)
-
-    if U_exact is not None:
-        ax_sl.plot([], [], "k-",  linewidth=2,   label="PINN")
-        ax_sl.plot([], [], "k--", linewidth=1.5, label="Exact", alpha=0.8)
-    ax_sl.set_xlabel(input_labels[0]); ax_sl.set_ylabel("u")
-    ax_sl.set_title("Срезы по времени (сплошная — PINN, штрих — exact)")
-    ax_sl.legend(fontsize=8, ncol=2)
-    ax_sl.grid(True, alpha=0.3)
 
     _finalize(fig, problem_name, params, out_path)
 

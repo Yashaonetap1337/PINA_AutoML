@@ -21,8 +21,26 @@ from pina.solver import PINN
 from pina.optim import TorchOptimizer, TorchScheduler
 
 from model import SearchSpace, build_model
+from reference_solutions import load_reference, interpolate_reference
 
 logger = logging.getLogger("automl_pinn")
+
+# Загружаем численные эталоны один раз при импорте модуля.
+# Если файлы не найдены — предупреждение, fallback на residual MSE.
+_NUMERICAL_REFS = {}
+for _prob, _path in [("allen_cahn", "refs/allen_cahn_reference.pt"),
+                     ("burgers",    "refs/burgers_reference.pt")]:
+    try:
+        _NUMERICAL_REFS[_prob] = load_reference(_path)
+        logger.info("Numerical reference loaded: %s", _path)
+    except FileNotFoundError:
+        logger.warning(
+            "Reference not found for '%s' (%s). "
+            "Run reference_solutions.py first. Falling back to residual MSE.",
+            _prob, _path
+        )
+
+
 
 
 def make_objective(
@@ -124,15 +142,34 @@ def make_objective(
                 raise optuna.exceptions.TrialPruned()
 
         if exact_fn is not None:
+            # Задачи с замкнутым аналитическим решением
             metric = compute_relative_l2(
                 model, exact_fn, n_val, input_labels, domain_ranges, problem_kwargs
             )
-            metric_name = "rel-L2"
+            metric_name = "rel-L2 (exact)"
+        elif problem_name in _NUMERICAL_REFS:
+            # Задачи без аналитического решения, но с численным эталоном
+            ref  = _NUMERICAL_REFS[problem_name]
+            cols = [torch.empty(n_val, 1).uniform_(lo, hi)
+                    for lo, hi in domain_ranges]
+            x_q  = cols[0]   # x-координаты запроса
+            t_q  = cols[1]   # t-координаты запроса
+            inp  = LabelTensor(torch.cat(cols, dim=1), input_labels)
+            model.eval()
+            with torch.no_grad():
+                u_pred  = model(inp)
+                u_ref   = interpolate_reference(ref, x_q, t_q)
+                num     = torch.linalg.norm(u_pred - u_ref)
+                denom   = torch.linalg.norm(u_ref) + 1e-10
+                metric  = float((num / denom).item())
+            model.train()
+            metric_name = "rel-L2 (numerical)"
         else:
+            # Fallback: residual MSE (ненадёжная метрика, только если нет эталона)
             metric = compute_residual_mse(
                 model, problem, n_val, input_labels, domain_ranges
             )
-            metric_name = "residual-MSE"
+            metric_name = "residual-MSE (no reference)"
 
         logger.info("Trial %03d | %s = %.6e", trial.number, metric_name, metric)
         return metric
