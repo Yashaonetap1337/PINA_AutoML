@@ -20,8 +20,38 @@ from metrics import relative_l2_error, pde_residual_objective
 from reproducibility import seed_everything
 from weighting import build_weighting
 from callbacks import OptunaPruningCallback
+from solvers import build_solver, compatible_solvers
 
 logger = logging.getLogger("automl_pinn")
+
+
+# Curriculum (Krishnapriyan 2021) — registry of which scalar coefficient to
+# anneal per problem. Maps problem_name -> (kwarg_name, anneal_to_target_fn).
+# anneal_to_target_fn(target, n_stages) returns the list of coefficient values
+# to use across stages, ENDING at `target` (so stage n_stages-1 uses the
+# original problem). For problems not in this map, curriculum is a no-op.
+def _curriculum_schedule(target: float, n_stages: int):
+    """Geometric ramp from a mild value up to target."""
+    n = max(1, int(n_stages))
+    if n == 1:
+        return [target]
+    # mild start: target/8, then geometric to target
+    start = max(abs(target) / 8.0, 1.0) * (1.0 if target >= 0 else -1.0)
+    if abs(start) >= abs(target):
+        return [target] * n
+    ratio = (target / start) ** (1.0 / (n - 1))
+    return [start * (ratio ** i) for i in range(n)]
+
+# Map problem_name -> kwarg name to ramp. Coefficient targets come from the
+# problem's original kwargs (we don't hard-code them here, only the kwarg name).
+_CURRICULUM_KWARG = {
+    "advection":                 "c",
+    "advection_hard":            "c",
+    "fisher_kpp":                "r",
+    "fisher_kpp_hard":           "r",
+    "convection_diffusion":      "c",
+    "convection_diffusion_hard": "c",
+}
 
 
 def make_objective(
@@ -47,8 +77,24 @@ def make_objective(
         # 0. Reproducibility: seed per trial (base + trial number).
         seed_everything(1000 + trial.number)
 
-        # 1. Build model
-        model, params = build_model(trial, search_space, input_dim, output_dim)
+        # 0b. PDE-aware compatibility filter: narrow solver_types to those
+        #     valid for THIS problem (e.g. CausalPINN only for time-dependent).
+        #     This is the minimal router role — it removes incompatible
+        #     techniques so the search never crashes, without forcing a choice.
+        try:
+            probe = problem_cls(**problem_kwargs)
+            feats = probe.pde_features() if hasattr(probe, "pde_features") else {}
+        except Exception:
+            feats = {"has_time": "t" in input_labels}
+        requested = list(getattr(search_space, "solver_types", ["pinn"]))
+        allowed = [s for s in requested if s in compatible_solvers(feats)] or ["pinn"]
+        # mutate a shallow copy of the search space for this trial
+        import copy as _copy
+        ss_trial = _copy.copy(search_space)
+        ss_trial.solver_types = allowed
+
+        # 1. Build model (samples solver_type from the compatibility-filtered list)
+        model, params = build_model(trial, ss_trial, input_dim, output_dim)
         logger.info(
             "Trial %03d | layers=%d neurons=%d act=%-8s opt=%-5s epochs=%d params=%d",
             trial.number,
@@ -57,10 +103,17 @@ def make_objective(
             params["epochs"], params["total_params"],
         )
 
-        # 2. Instantiate problem
+        # 2. Instantiate problem and discretise. For the causal solver this
+        #    uses a TIME GRID (few ordered time layers x many spatial points)
+        #    instead of fully-random points — see solvers.discretise_for_solver.
         problem = problem_cls(**problem_kwargs)
-        problem.discretise_domain(
-            n=n_colloc, mode=params.get("colloc_mode", "random"), domains="all"
+        from solvers import discretise_for_solver
+        discretise_for_solver(
+            problem,
+            solver_type=params.get("solver_type", "pinn"),
+            n_colloc=n_colloc,
+            colloc_mode=params.get("colloc_mode", "random"),
+            n_time_layers=32,
         )
 
         # 3. Optimizer (Adam / AdamW) + cosine annealing scheduler.
@@ -98,27 +151,101 @@ def make_objective(
             cp = params.get("lbfgs_changing_point", 0.7)
             adam_epochs  = max(1, int(total_epochs * cp))
             lbfgs_epochs = max(1, total_epochs - adam_epochs)
+            # L-BFGS converges in tens-to-hundreds of steps (Markidis 2021;
+            # Rathore 2024). Each "epoch" runs max_iter=20 inner L-BFGS steps,
+            # so capping at 100 epochs = up to 2000 steps — plenty for
+            # convergence, while avoiding the wasteful 300+ epoch (6000+ step)
+            # phases that dominated runtime on heavy trials. Adam keeps the
+            # epochs trimmed off the L-BFGS phase, so total work stays similar.
+            LBFGS_MAX_EPOCHS = 100
+            if lbfgs_epochs > LBFGS_MAX_EPOCHS:
+                adam_epochs += lbfgs_epochs - LBFGS_MAX_EPOCHS
+                lbfgs_epochs = LBFGS_MAX_EPOCHS
         else:
             adam_epochs, lbfgs_epochs = total_epochs, 0
 
-        # --- Phase 1: Adam ---
-        pinn = PINN(problem=problem, model=model,
-                    optimizer=optimizer_obj, scheduler=scheduler,
-                    weighting=weighting_obj)
+        # --- Phase 1: Adam, with optional β-curriculum (Krishnapriyan 2021) ---
+        # Build the list of curriculum stages. For non-curriculable problems or
+        # use_curriculum=False, this is a single-element list = original
+        # behavior. For curriculable problems with curriculum enabled, we ramp
+        # the dominant coefficient up to its target in `n_stages` steps; the
+        # model weights persist across stages (same `model` object), but each
+        # stage gets a fresh `problem` and fresh solver.
+        use_curr = params.get("use_curriculum", False) and (problem_name in _CURRICULUM_KWARG)
+        params["curriculum_active"] = use_curr
+        if use_curr:
+            kwarg_name = _CURRICULUM_KWARG[problem_name]
+            target = float(problem_kwargs.get(kwarg_name))
+            n_stages = int(params.get("curriculum_stages", 3))
+            schedule = _curriculum_schedule(target, n_stages)
+            stage_kwargs_list = []
+            for v in schedule:
+                stg = dict(problem_kwargs)
+                stg[kwarg_name] = v
+                stage_kwargs_list.append(stg)
+            stage_epochs = max(1, adam_epochs // len(stage_kwargs_list))
+            logger.info("Trial %03d | curriculum on %s: %s = %s, %d epochs/stage",
+                        trial.number, problem_name, kwarg_name,
+                        [f"{v:.3g}" for v in schedule], stage_epochs)
+        else:
+            stage_kwargs_list = [problem_kwargs]
+            stage_epochs = adam_epochs
+
+        # Loop over curriculum stages (1 iteration if no curriculum).
         try:
-            pruning_cb = OptunaPruningCallback(trial, report_every=100)
-            tk = dict(solver=pinn, max_epochs=adam_epochs,
-                      enable_progress_bar=False, enable_model_summary=False,
-                      gradient_clip_val=1.0,
-                      default_root_dir=f"logs/{problem_name}",
-                      callbacks=[pruning_cb])
-            try:
-                trainer = Trainer(**tk)
-            except TypeError:
-                tk.pop("callbacks", None)
-                trainer = Trainer(**tk)
-                logger.debug("Trainer without pruning callback (kwarg unsupported).")
-            trainer.train()
+            for stage_idx, stage_kw in enumerate(stage_kwargs_list):
+                if use_curr and stage_idx > 0:
+                    # rebuild problem with next coefficient value
+                    problem = problem_cls(**stage_kw)
+                    from solvers import discretise_for_solver as _disc
+                    _disc(problem, solver_type=params.get("solver_type", "pinn"),
+                          n_colloc=n_colloc,
+                          colloc_mode=params.get("colloc_mode", "random"),
+                          n_time_layers=32)
+                # build/rebuild solver bound to current problem; model weights
+                # persist across stages because `model` object is unchanged.
+                pinn, solver_used = build_solver(
+                    params.get("solver_type", "pinn"), problem, model,
+                    optimizer=optimizer_obj, scheduler=scheduler,
+                    weighting=weighting_obj, params=params)
+                if stage_idx == 0:
+                    params["solver_used"] = solver_used
+
+                pruning_cb = OptunaPruningCallback(trial, report_every=100)
+                cb_list = [pruning_cb]
+                # Optional RAR / R3 adaptive refinement (Daw 2023). Only on the Adam
+                # phase; defensive — if R3Refinement is unavailable or errors, we
+                # simply train without it.
+                if params.get("use_rar", False) and stage_idx == len(stage_kwargs_list) - 1:
+                    # attach RAR only to the FINAL stage (no point refining
+                    # points for an interim mild coefficient).
+                    try:
+                        from pina.callback import R3Refinement
+                        cb_list.append(R3Refinement(
+                            sample_every=int(params.get("rar_every", 200))))
+                        params["rar_used"] = True
+                    except Exception as exc:
+                        logger.warning("R3Refinement unavailable (%s); training "
+                                       "without RAR.", exc)
+                        params["rar_used"] = False
+                tk = dict(solver=pinn, max_epochs=stage_epochs,
+                          enable_progress_bar=False, enable_model_summary=False,
+                          default_root_dir=f"logs/{problem_name}",
+                          callbacks=cb_list)
+                # gradient_clip_val only works with AUTOMATIC optimization. RBA and
+                # SelfAdaptivePINN use MANUAL optimization (Lightning raises
+                # "Automatic gradient clipping is not supported for manual
+                # optimization"). So only add clipping for solvers that use the
+                # standard automatic path (pinn, gradient).
+                if solver_used in ("pinn", "gradient"):
+                    tk["gradient_clip_val"] = 1.0
+                try:
+                    trainer = Trainer(**tk)
+                except TypeError:
+                    tk.pop("callbacks", None)
+                    trainer = Trainer(**tk)
+                    logger.debug("Trainer without callbacks (kwarg unsupported).")
+                trainer.train()
         except optuna.exceptions.TrialPruned:
             raise
         except Exception as exc:

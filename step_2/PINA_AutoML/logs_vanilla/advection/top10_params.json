@@ -1,0 +1,56 @@
+[
+  {
+    "rank": 1,
+    "trial": 0,
+    "mse": 0.5290910005569458,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 92,
+      "activation": "tanh",
+      "optimizer": "adam",
+      "epochs": 500,
+      "architecture": "plain",
+      "colloc_mode": "lh",
+      "lbfgs_finetune": false,
+      "causal_eps": 2.310201887845293,
+      "lr": 0.0002049268011541737,
+      "weight_scheme": "ntk"
+    }
+  },
+  {
+    "rank": 2,
+    "trial": 1,
+    "mse": 0.9983413815498352,
+    "params": {
+      "n_layers": 4,
+      "n_neurons": 64,
+      "activation": "gelu",
+      "optimizer": "adamw",
+      "epochs": 400,
+      "architecture": "plain",
+      "colloc_mode": "lh",
+      "lbfgs_finetune": false,
+      "causal_eps": 79.02619549708231,
+      "lr": 0.0043709904681305065,
+      "weight_scheme": "fixed"
+    }
+  },
+  {
+    "rank": 3,
+    "trial": 2,
+    "mse": 1.0004568099975586,
+    "params": {
+      "n_layers": 6,
+      "n_neurons": 52,
+      "activation": "silu",
+      "optimizer": "adam",
+      "epochs": 400,
+      "architecture": "plain",
+      "colloc_mode": "random",
+      "lbfgs_finetune": false,
+      "causal_eps": 75.68292060167619,
+      "lr": 0.00331348361550895,
+      "weight_scheme": "ntk"
+    }
+  }
+]

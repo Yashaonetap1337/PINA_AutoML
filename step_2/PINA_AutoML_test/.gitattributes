@@ -1,0 +1,6 @@
+# Force LF line endings for shell scripts and Python so they run on Linux
+# regardless of the OS the repo was cloned/zipped on.
+*.sh   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf

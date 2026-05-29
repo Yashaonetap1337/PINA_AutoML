@@ -144,7 +144,7 @@ class SearchSpace:
         # slower). All Fourier code below is kept intact; to re-enable, restore
         # this to ["plain", "fourier"] (and it will be reintroduced selectively
         # via the PDE-aware router for high-frequency problems like Helmholtz).
-        default_factory=lambda: ["plain"]
+        default_factory=lambda: ["plain", "fourier"]
     )
     # Fourier feature embedding. fourier_width = embedding OUTPUT width
     # (even; PINA packs cos/sin pairs into this width). Trunk input == this.
@@ -161,7 +161,7 @@ class SearchSpace:
     epochs_step: int = 100
     # collocation sampling — LHS restored (old best Laplace used 'lh').
     collocation_modes: List[str] = field(
-        default_factory=lambda: ["random", "lh"]
+        default_factory=lambda: ["random", "lh", "chebyshev"]
     )
     # L-BFGS: restored OLD two-phase logic (Adam for `changing_point` fraction
     # of epochs, then a real L-BFGS phase for the rest). This is what reached
@@ -179,6 +179,44 @@ class SearchSpace:
     weight_schemes: List[str] = field(
         default_factory=lambda: ["fixed", "ntk", "self_adaptive"]
     )
+    # SOLVER TYPE — the technique axis (pinn / causal / rba). The router (or
+    # the compatibility filter) narrows this per problem; "causal" is only
+    # offered to time-dependent problems. Solver-specific sub-params below are
+    # sampled only when the corresponding solver is selected.
+    solver_types: List[str] = field(
+        default_factory=lambda: ["pinn", "rba", "self_adaptive", "gradient"]
+    )
+    rba_eta_min: float = 1e-4
+    rba_eta_max: float = 1e-2
+    rba_gamma_min: float = 0.9
+    rba_gamma_max: float = 0.999
+    # RAR / R3 adaptive collocation refinement (Daw 2023). When on, an
+    # R3Refinement callback periodically retains high-residual points and
+    # resamples the rest — concentrating points in sharp-front regions. Helps
+    # allen_cahn / burgers; useless for smooth problems (the contrast we want).
+    rar_options: List[bool] = field(default_factory=lambda: [False])
+    rar_every_min: int = 100
+    rar_every_max: int = 500
+    # β-curriculum (Krishnapriyan 2021): progressively increase the dominant
+    # coefficient (e.g. advection c, fisher r) so the network learns easy
+    # versions first and uses them as initialization for the harder target.
+    # The technique-of-choice for convection-dominated PDEs. Only applies to
+    # problems with a known curriculable coefficient (advection, fisher_kpp,
+    # convection_diffusion). For others, the axis is a no-op.
+    # NOTE: curriculum is DEFAULT OFF here — its current implementation has a
+    # tensor-labels conflict on stage transitions that crashes ~half of trials.
+    # Enable via the --use_curriculum CLI flag (forces [True]) when running
+    # focused experiments on curriculable problems with a fresh storage.
+    curriculum_options: List[bool] = field(default_factory=lambda: [False])
+    curriculum_stages_min: int = 2
+    curriculum_stages_max: int = 4
+    # SIREN-style initialization (Sitzmann 2020). Only meaningful for the
+    # sin activation. For other activations the option is a no-op. Helps
+    # high-frequency targets (canonical advection / wave_hard / helmholtz_hard
+    # rescue, complementary to Fourier features).
+    siren_options: List[bool] = field(default_factory=lambda: [False, True])
+    siren_omega0_min: float = 5.0
+    siren_omega0_max: float = 60.0
 
     @classmethod
     def baseline(cls) -> "SearchSpace":
@@ -187,12 +225,13 @@ class SearchSpace:
             n_layers_min=2, n_layers_max=6,
             n_neurons_min=32, n_neurons_max=128,
             activations=["tanh", "sin", "softplus"],
-            architectures=["plain"],
+            architectures=["plain", "fourier"],
             optimizers=["adam"],
             lr_min=1e-4, lr_max=5e-3,
             epochs_min=500, epochs_max=1000, epochs_step=100,
             lbfgs_finetune_options=[False],
             weight_schemes=["fixed"],
+            solver_types=["pinn"],          # baseline = plain PINN only
         )
 
     @classmethod
@@ -240,6 +279,49 @@ class _PINAFourierFFN(nn.Module):
 
     def forward(self, x):
         return self.trunk(self.embedding(x))
+
+
+def apply_siren_init(model: nn.Module, omega_0: float = 30.0) -> int:
+    """
+    SIREN-style initialization (Sitzmann et al. 2020, NeurIPS).
+
+    For sin-activation networks, default PyTorch init fails: forward
+    activations are uniform but BACKWARD gradients explode/vanish through
+    sin layers. SIREN proposes:
+
+      - first layer:   W ~ U(-1/n_in, +1/n_in)
+      - hidden layers: W ~ U(-sqrt(6/n_in) / omega_0, +sqrt(6/n_in) / omega_0)
+
+    This preserves activation/gradient norms and lets the network represent
+    high-frequency targets (canonical for our high-c advection / wave_hard /
+    helmholtz_hard cases). The forward pass already applies `sin(W x + b)`
+    inside FeedForward; SIREN only changes the initialisation of W.
+
+    Walks the model's submodules and reinit all nn.Linear layers found.
+    Defensive: if no Linear layers found (unusual), returns 0.
+
+    Returns the number of Linear layers reinitialised.
+    """
+    import math as _math
+    linears = [m for m in model.modules() if isinstance(m, nn.Linear)]
+    if not linears:
+        return 0
+    # First layer: 1/n_in
+    first = linears[0]
+    n_in_first = first.in_features
+    with torch.no_grad():
+        first.weight.uniform_(-1.0 / n_in_first, 1.0 / n_in_first)
+        if first.bias is not None:
+            first.bias.zero_()
+    # Hidden + output layers: sqrt(6/n_in)/omega_0
+    for lyr in linears[1:]:
+        n_in = lyr.in_features
+        bound = _math.sqrt(6.0 / n_in) / omega_0
+        with torch.no_grad():
+            lyr.weight.uniform_(-bound, bound)
+            if lyr.bias is not None:
+                lyr.bias.zero_()
+    return len(linears)
 
 
 def build_fourier_model(input_dim, output_dim, layers, func, fourier_width, sigma):
@@ -365,5 +447,64 @@ def build_model(
             func=func,
         )
 
+    # SOLVER TYPE (technique axis). The list in ss.solver_types is assumed to
+    # already be compatibility-filtered (objective narrows it per problem).
+    solver_opts = getattr(ss, "solver_types", None) or ["pinn"]
+    solver_type = trial.suggest_categorical("solver_type", solver_opts) \
+        if len(solver_opts) > 1 else solver_opts[0]
+    params["solver_type"] = solver_type
+    if solver_type == "rba":
+        params["rba_eta"] = trial.suggest_float(
+            "rba_eta", getattr(ss, "rba_eta_min", 1e-4),
+            getattr(ss, "rba_eta_max", 1e-2), log=True)
+        params["rba_gamma"] = trial.suggest_float(
+            "rba_gamma", getattr(ss, "rba_gamma_min", 0.9),
+            getattr(ss, "rba_gamma_max", 0.999))
+
     params["total_params"] = sum(p.numel() for p in model.parameters())
+
+    # RAR / R3 adaptive refinement (orthogonal to solver type). Sampled here so
+    # it appears in the trial params; objective.py builds the R3 callback.
+    rar_opts = getattr(ss, "rar_options", [False])
+    use_rar = trial.suggest_categorical("use_rar", rar_opts) \
+        if len(rar_opts) > 1 else rar_opts[0]
+    params["use_rar"] = use_rar
+    if use_rar:
+        params["rar_every"] = trial.suggest_int(
+            "rar_every", getattr(ss, "rar_every_min", 100),
+            getattr(ss, "rar_every_max", 500), step=50)
+
+    # β-curriculum option (used only by curriculable problems; objective.py
+    # checks the problem and falls back to ordinary training otherwise).
+    curr_opts = getattr(ss, "curriculum_options", [False])
+    use_curriculum = trial.suggest_categorical("use_curriculum", curr_opts) \
+        if len(curr_opts) > 1 else curr_opts[0]
+    params["use_curriculum"] = use_curriculum
+    if use_curriculum:
+        params["curriculum_stages"] = trial.suggest_int(
+            "curriculum_stages",
+            getattr(ss, "curriculum_stages_min", 2),
+            getattr(ss, "curriculum_stages_max", 4))
+
+    # SIREN init (Sitzmann 2020). Only applied when activation == 'sin' AND
+    # use_siren=True. For other activations the toggle is sampled (so TPE
+    # explores it uniformly), but the init is skipped (no-op).
+    siren_opts = getattr(ss, "siren_options", [False])
+    use_siren = trial.suggest_categorical("use_siren", siren_opts) \
+        if len(siren_opts) > 1 else siren_opts[0]
+    params["use_siren"] = use_siren
+    if use_siren and params["activation"] == "sin":
+        omega0 = trial.suggest_float(
+            "siren_omega0", getattr(ss, "siren_omega0_min", 5.0),
+            getattr(ss, "siren_omega0_max", 60.0))
+        params["siren_omega0"] = omega0
+        try:
+            n_reinit = apply_siren_init(model, omega_0=omega0)
+            params["siren_layers_reinit"] = n_reinit
+        except Exception as exc:
+            import logging
+            logging.getLogger("automl_pinn").warning(
+                "SIREN init failed (%s); using default init.", exc)
+            params["siren_layers_reinit"] = 0
+
     return model, params

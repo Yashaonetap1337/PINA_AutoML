@@ -1,0 +1,36 @@
+# ============================================================================
+# AutoML PINN — pinned environment (Step 1 / M1)
+# ============================================================================
+# PINA's public API changed in a breaking way between 0.1.x and 0.2.x, so we
+# pin an exact 0.2.x release to keep the solver / problem / trainer API stable.
+# If you must upgrade, re-run smoke_test.py and check the API notes in
+# docs/PINA_API_NOTES.md before committing.
+#
+# Install:
+#   python -m venv venv
+#   source venv/bin/activate           # Windows: venv\Scripts\activate
+#   pip install -r requirements.txt
+# ============================================================================
+
+pina-mathlab==0.2.6.post2603
+
+# Core DL stack (PINA pulls these, but we pin majors for reproducibility).
+# Leave torch unpinned-by-CUDA here: install the right CUDA build on the
+# MEPhI cluster per its driver (see docs/CLUSTER.md), e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1,<2.6
+pytorch-lightning>=2.1,<2.6
+
+# AutoML / HPO
+optuna>=3.5,<4.2
+optuna-integration>=3.6          # PyTorchLightningPruningCallback lives here in Optuna>=3.6
+
+# Numerics / analysis / reference solutions
+numpy>=1.24
+scipy>=1.10                       # used later (M2+) for FEM/spectral reference solutions
+matplotlib>=3.7
+pandas>=2.0                       # results tables / analysis notebooks
+sympy>=1.12                       # M3: symbolic PDE feature extraction (meta_features.py)
+
+# Experiment tracking (optional but recommended for the cluster sweeps)
+# mlflow>=2.10

@@ -151,6 +151,18 @@ def route(features: Dict[str, object]) -> RoutingDecision:
             ss.weight_schemes = list({*ss.weight_schemes, "ntk", "self_adaptive"})
         why.append(f"{linearity} -> keep NTK/self-adaptive weighting in play")
 
+    # ---- Rule 6: solver compatibility filter (minimal PDE-aware role) --------
+    # Remove solver types that are invalid for this problem (e.g. CausalPINN
+    # only works on time-dependent problems). This never forces a solver — it
+    # only drops incompatible ones, exactly as requested.
+    try:
+        from solvers import compatible_solvers
+        allowed = compatible_solvers(features)
+        ss.solver_types = [s for s in ss.solver_types if s in allowed] or ["pinn"]
+        why.append(f"compatible solvers -> {ss.solver_types}")
+    except Exception:
+        pass
+
     decision = RoutingDecision(search_space=ss, priors=priors, rationale=why)
     logger.info("Router: %s", decision.explain())
     return decision

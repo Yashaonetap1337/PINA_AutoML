@@ -1,32 +1,5 @@
 #!/usr/bin/env bash
-# ============================================================================
-# Run all PDE problems in BATCHES, one GPU per problem.
-#
-# Problems are processed in batches of N_GPUS: launch one problem per GPU,
-# wait for the whole batch to finish, then launch the next batch. This
-# guarantees at most ONE problem per GPU at any time (no card sharing).
-#
-# Example: 10 problems, N_GPUS=6
-#   Batch 1 (GPUs 0-5): poisson laplace helmholtz burgers heat allen_cahn
-#   Batch 2 (GPUs 0-3): fisher_kpp wave advection klein_gordon
-#
-# Usage:
-#   chmod +x run_all.sh
-#   N_GPUS=6 ./run_all.sh                      # extended (production), 30 trials
-#   N_GPUS=6 MODE=extended DEV=1 ./run_all.sh  # fast dev sweep
-#   N_GPUS=6 MODE=baseline ./run_all.sh        # vanilla-AutoML baseline
-#   N_TRIALS=100 N_GPUS=6 ./run_all.sh         # more trials
-#   PROBLEMS="helmholtz allen_cahn" N_GPUS=2 ./run_all.sh   # subset
-#
-# Env vars:
-#   N_TRIALS  (default 30)
-#   MODE      (default extended; one of baseline|extended|pde_aware)
-#   DEV       (default 0; set to 1 for fast dev epochs)
-#   N_GPUS    (default 6 — set to the number of REAL GPUs available!)
-#
-# Logs go to logs/<problem>/train.log
-# ============================================================================
-
+# Воркер: запускает задачи пачками по N_GPUS параллельно, одна задача на одну карту.
 set -euo pipefail
 
 N_TRIALS="${N_TRIALS:-30}"
@@ -34,11 +7,9 @@ MODE="${MODE:-extended}"
 DEV="${DEV:-0}"
 N_GPUS="${N_GPUS:-6}"
 
-# All 10 problems (M1+M2). Override with PROBLEMS="a b c" ./run_all.sh
 DEFAULT_PROBLEMS="poisson laplace helmholtz burgers heat allen_cahn fisher_kpp wave advection klein_gordon"
 read -r -a PROBLEMS <<< "${PROBLEMS:-$DEFAULT_PROBLEMS}"
 
-# Build optional --dev flag.
 DEV_FLAG=""
 if [ "${DEV}" = "1" ]; then
     DEV_FLAG="--dev"
@@ -49,7 +20,6 @@ echo "Running ${TOTAL} problems in batches of ${N_GPUS} | mode=${MODE} | dev=${D
 
 FAILED=0
 
-# Process problems in batches of N_GPUS: one problem per GPU per batch.
 for ((start=0; start<TOTAL; start+=N_GPUS)); do
     BATCH_PIDS=()
     BATCH_NAMES=()
@@ -90,8 +60,6 @@ done
 echo ""
 if [ "${FAILED}" -eq 0 ]; then
     echo "All problems completed successfully."
-    echo "Analyse with:"
-    echo "  python analyze_studies.py --mode ${MODE}${DEV_FLAG:+ --dev}"
 else
     echo "${FAILED} problem(s) failed. Check logs for details."
     exit 1

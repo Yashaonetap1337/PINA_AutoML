@@ -1,0 +1,20 @@
+nohup: ignoring input
+Stripping CR (\r) from .sh / .py / .md / .txt files...
+Done. You can now run: chmod +x run_all.sh && ./run_all.sh
+Cleaning old optuna databases...
+=== Full extended run: 20 problems x 70 trials, 10 GPU parallel ===
+Start: Wed May 27 22:03:27 Europe 2026
+Running 20 problems in batches of 10 | mode=extended | dev=0 | trials=70
+
+=== Batch starting at problem index 0 ===
+  [GPU 0] poisson (mode=extended) -> logs/poisson/train.log
+  [GPU 1] laplace (mode=extended) -> logs/laplace/train.log
+  [GPU 2] helmholtz (mode=extended) -> logs/helmholtz/train.log
+  [GPU 3] burgers (mode=extended) -> logs/burgers/train.log
+  [GPU 4] heat (mode=extended) -> logs/heat/train.log
+  [GPU 5] allen_cahn (mode=extended) -> logs/allen_cahn/train.log
+  [GPU 6] fisher_kpp (mode=extended) -> logs/fisher_kpp/train.log
+  [GPU 7] wave (mode=extended) -> logs/wave/train.log
+  [GPU 8] advection (mode=extended) -> logs/advection/train.log
+  [GPU 9] klein_gordon (mode=extended) -> logs/klein_gordon/train.log
+  Batch launched (10 jobs). Waiting for this batch to finish...

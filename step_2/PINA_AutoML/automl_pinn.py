@@ -63,6 +63,8 @@ def main() -> None:
         help="Fast development run: compress epochs to 1000-2000 and cap "
              "Fourier features, regardless of --mode. NOT for final results.",
     )
+    parser.add_argument("--use_siren", action="store_true",
+                        help="Force use_siren=True AND activation='sin' (isolate SIREN test)")
     args = parser.parse_args()
 
     if args.storage is None:
@@ -83,7 +85,10 @@ def main() -> None:
         decision = route_problem(probe)
         space = decision.search_space
         logger.info("PDE-aware routing: %s", decision.explain())
-
+    if args.use_siren:
+            space.siren_options = [True]
+            space.activations = ["sin"]       # SIREN no-op without sin; pin it
+            logger.info("Forcing use_siren = True (activation pinned to 'sin')")
     # Fast dev iteration: short epochs for quick smoke/hypothesis checks only.
     # Production (no --dev) uses the full 700-1000 epoch budget, neurons<=200,
     # adamw, LHS sampling, and the two-phase L-BFGS.
